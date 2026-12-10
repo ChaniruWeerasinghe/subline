@@ -390,14 +390,24 @@
     }
 
     .site-footer {
+      position: relative;
+      overflow: hidden;
       margin-top: 72px;
-      padding-top: 36px;
-      border-top: 1px solid var(--border-subtle);
+      padding: 36px 28px 28px;
+      border-radius: 20px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
       gap: 28px;
       font-size: 13.5px;
       color: var(--text-secondary);
+    }
+
+    .footer-grid,
+    .footer-bottom {
+      position: relative;
+      z-index: 2;
     }
 
     .footer-grid {
@@ -505,26 +515,24 @@
 
     .footer-gallery {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      align-items: center;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
     }
 
     .footer-tile {
-      border-radius: 12px;
+      aspect-ratio: 16 / 10;
+      border-radius: 10px;
       overflow: hidden;
-      transition: transform 0.2s ease;
-    }
-
-    .footer-tile:hover {
-      transform: translateY(-3px);
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-surface);
     }
 
     .footer-tile img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      border-radius: 12px;
+      transition: opacity 0.45s ease;
     }
 
     .footer-bottom {
@@ -791,6 +799,23 @@
     </section>
 
     <footer class="site-footer">
+      <div class="hero-bg-marquee" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-5.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-9.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-14.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-18.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-22.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-5.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-9.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-14.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-18.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-22.jpg" alt="" /></div>
+        </div>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
       <div class="footer-grid">
         <div class="footer-col">
           <h4>Subline</h4>
@@ -857,12 +882,6 @@
             </a>
           </div>
         </div>
-      </div>
-      <div class="footer-gallery" aria-hidden="true">
-        <div class="footer-tile"><img src="assets/showcase-1.jpg" alt="" /></div>
-        <div class="footer-tile"><img src="assets/showcase-5.jpg" alt="" /></div>
-        <div class="footer-tile"><img src="assets/showcase-14.jpg" alt="" /></div>
-        <div class="footer-tile"><img src="assets/showcase-22.jpg" alt="" /></div>
       </div>
       <div class="footer-bottom">
         <span>Developed by Chaniru Weerasinghe</span>
