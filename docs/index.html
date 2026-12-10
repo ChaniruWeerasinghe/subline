@@ -339,6 +339,53 @@
       color: var(--text-primary);
     }
 
+    .releases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .release-row {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .release-row-info h4 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .release-row-info p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .release-dl-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .release-dl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
     .faq-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -597,7 +644,54 @@
       .download-btn { width: 100%; justify-content: center; font-size: 14px; white-space: nowrap; }
       .section { margin-bottom: 44px; }
       .modes-grid,
-      .faq-grid { grid-template-columns: 1fr; }
+      .releases-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .release-row {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .release-row-info h4 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .release-row-info p {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .release-dl-btn {
+      padding: 8px 16px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .release-dl-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .faq-grid { grid-template-columns: 1fr; }
       .features {
         display: flex;
         overflow-x: auto;
@@ -638,6 +732,7 @@
         <a href="#modes">Modes</a>
         <a href="#features">Features</a>
         <a href="#quickstart">Quick Start</a>
+        <a href="#releases">Releases</a>
         <a href="#faq">FAQ</a>
       </nav>
       <span id="versionBadge" class="version-pill">Windows x64</span>
@@ -814,6 +909,14 @@
       </div>
     </section>
 
+    <section id="releases" class="section">
+      <h2 class="section-title">Releases</h2>
+      <p class="section-sub">Download any version of Subline for Windows directly.</p>
+      <div id="releasesList" class="releases-list">
+        <div class="release-row"><div class="release-row-info"><h4>Loading releases...</h4></div></div>
+      </div>
+    </section>
+
     <section id="faq" class="section">
       <h2 class="section-title">FAQ</h2>
       <p class="section-sub">Quick answers for first-time users.</p>
@@ -968,6 +1071,30 @@
         }
       } catch {
         releaseMeta.textContent = "Windows 10/11 (64-bit) • Standalone .exe";
+      }
+
+      const releasesList = document.getElementById("releasesList");
+      try {
+        const relRes = await fetch("https://api.github.com/repos/ChaniruWeerasinghe/Subline-PC-Releases/releases");
+        if (!relRes.ok) throw new Error("Failed");
+        const releases = await relRes.json();
+        releasesList.innerHTML = "";
+        releases.slice(0, 6).forEach((rel) => {
+          const setupAsset = (rel.assets || []).find((a) => a.name.toLowerCase().endsWith(".exe"));
+          const dateStr = rel.published_at ? new Date(rel.published_at).toLocaleDateString() : "";
+          const row = document.createElement("div");
+          row.className = "release-row";
+          row.innerHTML = `
+            <div class="release-row-info">
+              <h4>${rel.tag_name} ${dateStr ? `<span style="color:var(--text-secondary);font-weight:400;font-size:12.5px;">• ${dateStr}</span>` : ""}</h4>
+              <p>${(rel.body || "Windows release").replace(/\n/g, " ")}</p>
+            </div>
+            ${setupAsset ? `<a class="release-dl-btn" href="${setupAsset.browser_download_url}">Download .exe</a>` : ""}
+          `;
+          releasesList.appendChild(row);
+        });
+      } catch {
+        releasesList.innerHTML = '<div class="release-row"><div class="release-row-info"><h4>Could not load releases</h4></div></div>';
       }
     })();
   </script>
