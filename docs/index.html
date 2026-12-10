@@ -264,36 +264,27 @@
     .marquee-section {
       overflow: hidden;
       width: 100%;
-      padding: 12px 0;
-      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      padding: 8px 0;
+      opacity: 0.45;
+      pointer-events: none;
+      mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
     }
 
     .marquee-track {
       display: flex;
-      gap: 16px;
+      gap: 12px;
       width: max-content;
-      animation: marqueeScroll 38s linear infinite;
-    }
-
-    .marquee-section:hover .marquee-track {
-      animation-play-state: paused;
+      animation: marqueeScroll 45s linear infinite;
     }
 
     .poster-card {
-      position: relative;
-      width: 190px;
-      height: 280px;
-      border-radius: 16px;
+      width: 120px;
+      height: 76px;
+      border-radius: 12px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
       flex-shrink: 0;
-      transition: transform 0.25s ease, border-color 0.25s ease;
-    }
-
-    .poster-card:hover {
-      transform: translateY(-6px) scale(1.03);
-      border-color: var(--accent);
     }
 
     .poster-card img {
@@ -301,20 +292,7 @@
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-
-    .poster-sub {
-      position: absolute;
-      left: 10px;
-      right: 10px;
-      bottom: 10px;
-      padding: 6px 10px;
-      border-radius: 8px;
-      background-color: rgba(13, 17, 23, 0.85);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 500;
-      text-align: center;
+      filter: saturate(0.85);
     }
 
     @keyframes marqueeScroll {
@@ -494,35 +472,32 @@
       <p id="releaseMeta" class="release-meta">Checking latest release...</p>
     </section>
 
-    <section id="showcase" class="section">
-      <h2 class="section-title">Watch Anything With Clear English Subtitles</h2>
-      <p class="section-sub">Hover over any poster to pause — built for donghua, anime, dramas, and more.</p>
+    <section id="showcase" class="section" aria-hidden="true">
       <div class="marquee-section">
         <div class="marquee-track">
-          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="Showcase 1" /><div class="poster-sub">"You will forget today."</div></div>
-          <div class="poster-card"><img src="assets/showcase-2.jpg" alt="Showcase 2" /><div class="poster-sub">"I will protect this realm."</div></div>
-          <div class="poster-card"><img src="assets/showcase-3.jpg" alt="Showcase 3" /><div class="poster-sub">"The Azure Dragon awakens."</div></div>
-          <div class="poster-card"><img src="assets/showcase-4.jpg" alt="Showcase 4" /><div class="poster-sub">"No one stands in my way."</div></div>
-          <div class="poster-card"><img src="assets/showcase-5.jpg" alt="Showcase 5" /><div class="poster-sub">"Breakthrough to the next rank!"</div></div>
-          <div class="poster-card"><img src="assets/showcase-6.jpg" alt="Showcase 6" /><div class="poster-sub">"We meet again, Brother."</div></div>
-          <div class="poster-card"><img src="assets/showcase-7.jpg" alt="Showcase 7" /><div class="poster-sub">"This flame is unstoppable."</div></div>
-          <div class="poster-card"><img src="assets/showcase-8.jpg" alt="Showcase 8" /><div class="poster-sub">"Show me your true power."</div></div>
-          <div class="poster-card"><img src="assets/showcase-9.jpg" alt="Showcase 9" /><div class="poster-sub">"The sect awaits your return."</div></div>
-          <div class="poster-card"><img src="assets/showcase-10.jpg" alt="Showcase 10" /><div class="poster-sub">"I won't break my promise."</div></div>
-          <div class="poster-card"><img src="assets/showcase-11.jpg" alt="Showcase 11" /><div class="poster-sub">"Only the strong survive."</div></div>
-          <div class="poster-card"><img src="assets/showcase-12.jpg" alt="Showcase 12" /><div class="poster-sub">"The tournament begins now."</div></div>
-          <div class="poster-card"><img src="assets/showcase-13.jpg" alt="Showcase 13" /><div class="poster-sub">"Let's end this battle."</div></div>
-          <div class="poster-card"><img src="assets/showcase-14.jpg" alt="Showcase 14" /><div class="poster-sub">"Remember this moment."</div></div>
-          <div class="poster-card"><img src="assets/showcase-15.jpg" alt="Showcase 15" /><div class="poster-sub">"A new legend rises."</div></div>
-          <!-- Duplicate set for seamless infinite loop -->
-          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="Showcase 1" /><div class="poster-sub">"You will forget today."</div></div>
-          <div class="poster-card"><img src="assets/showcase-2.jpg" alt="Showcase 2" /><div class="poster-sub">"I will protect this realm."</div></div>
-          <div class="poster-card"><img src="assets/showcase-3.jpg" alt="Showcase 3" /><div class="poster-sub">"The Azure Dragon awakens."</div></div>
-          <div class="poster-card"><img src="assets/showcase-4.jpg" alt="Showcase 4" /><div class="poster-sub">"No one stands in my way."</div></div>
-          <div class="poster-card"><img src="assets/showcase-5.jpg" alt="Showcase 5" /><div class="poster-sub">"Breakthrough to the next rank!"</div></div>
-          <div class="poster-card"><img src="assets/showcase-6.jpg" alt="Showcase 6" /><div class="poster-sub">"We meet again, Brother."</div></div>
-          <div class="poster-card"><img src="assets/showcase-7.jpg" alt="Showcase 7" /><div class="poster-sub">"This flame is unstoppable."</div></div>
-          <div class="poster-card"><img src="assets/showcase-8.jpg" alt="Showcase 8" /><div class="poster-sub">"Show me your true power."</div></div>
+          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-2.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-3.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-4.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-5.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-6.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-7.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-8.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-9.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-10.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-11.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-12.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-13.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-14.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-15.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-2.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-3.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-4.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-5.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-6.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-7.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-8.jpg" alt="" /></div>
         </div>
       </div>
     </section>
