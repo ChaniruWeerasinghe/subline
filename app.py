@@ -21,7 +21,7 @@ if sys.platform == "win32":
                 except OSError:
                     pass
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.responses import FileResponse, PlainTextResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, field_validator
@@ -555,6 +555,82 @@ async def save_config(cfg: dict):
     existing.update(cfg)
     cfg_file.write_text(json.dumps(existing, ensure_ascii=False), encoding="utf-8")
     return {"status": "ok"}
+
+
+@app.post("/api/playlist")
+async def get_playlist(payload: dict):
+    url = (payload.get("url") or "").strip()
+    if not url:
+        raise HTTPException(status_code=400, detail="Playlist URL is required.")
+    try:
+        ydl_opts = {"extract_flat": True, "quiet": True, "no_warnings": True}
+        with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+            info = ydl.extract_info(url, download=False)
+            entries = info.get("entries") or []
+            items = []
+            for e in entries[:30]:
+                vid = e.get("id")
+                if vid:
+                    items.append({
+                        "title": e.get("title") or f"Episode {len(items) + 1}",
+                        "url": f"https://www.youtube.com/watch?v={vid}",
+                        "video_id": vid,
+                    })
+            return {"title": info.get("title", "Playlist"), "items": items}
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"Failed to load playlist: {exc}") from exc
+
+
+@app.post("/api/translate-file")
+async def translate_local_file(
+    file: UploadFile = File(...),
+    model_size: str = Form("medium"),
+    language: str = Form("zh"),
+    groq_api_key: Optional[str] = Form(None),
+):
+    temp_dir = tempfile.mkdtemp(prefix="subline_file_")
+    try:
+        file_path = os.path.join(temp_dir, file.filename or "video.mp4")
+        with open(file_path, "wb") as f:
+            while chunk := await file.read(1024 * 1024):
+                f.write(chunk)
+
+        if groq_api_key and groq_api_key.strip():
+            segments, _ = translate_with_groq(file_path, groq_api_key)
+        else:
+            model = get_whisper_model(model_size)
+            lang_arg = None if language == "auto" else language
+            raw_segments, _ = model.transcribe(
+                file_path,
+                language=lang_arg,
+                task="translate",
+                vad_filter=True,
+                vad_parameters={"threshold": 0.35, "min_silence_duration_ms": 200},
+                word_timestamps=True,
+                beam_size=5,
+            )
+            segments = []
+            for idx, seg in enumerate(raw_segments, start=1):
+                text = seg.text.strip()
+                if text:
+                    start_t = seg.words[0].start if getattr(seg, "words", None) else seg.start
+                    end_t = seg.words[-1].end if getattr(seg, "words", None) else seg.end
+                    segments.append(SubtitleSegment(index=idx, start=round(start_t, 3), end=round(end_t, 3), text=text))
+
+        if not segments:
+            raise HTTPException(status_code=422, detail="No speech detected in this file.")
+
+        return TranslateResponse(
+            video_id="local",
+            title=file.filename or "Local Video",
+            duration=segments[-1].end,
+            detected_language=language,
+            segments=segments,
+            srt=build_srt(segments),
+            vtt=build_vtt(segments),
+        )
+    finally:
+        shutil.rmtree(temp_dir, ignore_errors=True)
 
 
 @app.get("/api/check-update")

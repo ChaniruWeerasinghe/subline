@@ -742,6 +742,16 @@ body {
   border-radius: 14px;
 }
 
+.player-stage.style-transparent .hero-subtitle-bar {
+  background-color: transparent !important;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 2px rgba(0, 0, 0, 0.9);
+}
+
+.player-stage.style-yellow .hero-subtitle-bar {
+  background-color: rgba(13, 17, 23, 0.85) !important;
+  color: #F5C542 !important;
+}
+
 .subtitle-controls-bar {
   display: flex;
   align-items: center;

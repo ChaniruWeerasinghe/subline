@@ -120,6 +120,8 @@
         </form>
 
         <div class="topbar-actions">
+          <input id="localFileInput" type="file" accept="video/*,.mkv" class="hidden" />
+          <button id="localFileBtn" class="pill-header-btn has-tooltip" type="button" data-tooltip="Open local .mp4 / .mkv">Local File</button>
           <button id="groqBtn" class="pill-header-btn has-tooltip" type="button" data-tooltip="Groq Cloud (3–5s)">Groq: Off</button>
           <button id="themeToggle" class="circle-btn has-tooltip" type="button" aria-label="Toggle color theme" data-tooltip="Toggle Theme">
             <svg id="themeIconSun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -182,6 +184,7 @@
         <div id="playerStage" class="player-stage pos-bottom hidden">
           <div id="playerContainer" class="player-container">
             <div id="ytPlayer"></div>
+            <video id="localVideoPlayer" controls class="hidden" style="position:absolute;inset:0;width:100%;height:100%;background:#000;"></video>
           </div>
 
           <div id="liveSubtitleBox" class="hero-subtitle-bar hidden">
@@ -194,6 +197,7 @@
         <div id="subtitleControlsBar" class="subtitle-controls-bar hidden">
           <div class="subtitle-controls">
             <button id="posToggleBtn" class="sub-ctrl-btn" type="button" title="Subtitle position">Pos: Bottom</button>
+            <button id="styleToggleBtn" class="sub-ctrl-btn" type="button" title="Subtitle style">Style: Dark</button>
             <button id="dualToggleBtn" class="sub-ctrl-btn" type="button" title="Toggle Chinese + English">Dual: Off</button>
             <button id="glossaryBtn" class="sub-ctrl-btn" type="button" title="Donghua Glossary / Name Fixer">Glossary</button>
             <button id="fontDownBtn" class="sub-ctrl-btn" type="button" title="Smaller subtitles">A-</button>

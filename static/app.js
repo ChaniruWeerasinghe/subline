@@ -46,6 +46,7 @@
   const liveSubtitleText = document.getElementById("liveSubtitleText");
   const subtitleControlsBar = document.getElementById("subtitleControlsBar");
   const posToggleBtn = document.getElementById("posToggleBtn");
+  const styleToggleBtn = document.getElementById("styleToggleBtn");
   const dualToggleBtn = document.getElementById("dualToggleBtn");
   const glossaryBtn = document.getElementById("glossaryBtn");
   const glossaryModal = document.getElementById("glossaryModal");
@@ -576,6 +577,17 @@
   const positionLabels = { "pos-bottom": "Pos: Bottom", "pos-top": "Pos: Top", "pos-below": "Pos: Below" };
   let posIndex = 0;
 
+  const styles = ["style-dark", "style-transparent", "style-yellow"];
+  const styleLabels = { "style-dark": "Style: Dark", "style-transparent": "Style: Clear", "style-yellow": "Style: Yellow" };
+  let styleIndex = 0;
+
+  styleToggleBtn.addEventListener("click", () => {
+    playerStage.classList.remove(styles[styleIndex]);
+    styleIndex = (styleIndex + 1) % styles.length;
+    playerStage.classList.add(styles[styleIndex]);
+    styleToggleBtn.textContent = styleLabels[styles[styleIndex]];
+  });
+
   posToggleBtn.addEventListener("click", () => {
     playerStage.classList.remove(positions[posIndex]);
     posIndex = (posIndex + 1) % positions.length;
@@ -917,6 +929,62 @@
       }).catch(() => {});
     });
   }
+
+  const localFileBtn = document.getElementById("localFileBtn");
+  const localFileInput = document.getElementById("localFileInput");
+  const localVideoPlayer = document.getElementById("localVideoPlayer");
+
+  localFileBtn.addEventListener("click", () => localFileInput.click());
+  localFileInput.addEventListener("change", async () => {
+    const file = localFileInput.files?.[0];
+    if (!file) return;
+    const modelSize = document.getElementById("modelSelect").dataset.value || "medium";
+    const language = document.getElementById("languageSelect").dataset.value || "zh";
+
+    const fd = new FormData();
+    fd.append("file", file);
+    fd.append("model_size", modelSize);
+    fd.append("language", language);
+    if (state.groqEnabled && state.groqKey) fd.append("groq_api_key", state.groqKey);
+
+    setLoading(true);
+    updateProgress(30, `Translating ${file.name}...`);
+    try {
+      const res = await fetch("/api/translate-file", { method: "POST", body: fd });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.detail || "File translation failed.");
+
+      state.segments = data.segments || [];
+      state.srt = data.srt || "";
+      state.vtt = data.vtt || "";
+      state.title = data.title || file.name;
+
+      heroEmpty.classList.add("hidden");
+      playerStage.classList.remove("hidden");
+      liveSubtitleBox.classList.remove("hidden");
+      subtitleControlsBar.classList.remove("hidden");
+      heroFooter.classList.remove("hidden");
+      document.getElementById("ytPlayer").classList.add("hidden");
+      localVideoPlayer.classList.remove("hidden");
+      localVideoPlayer.src = URL.createObjectURL(file);
+      videoTitleEl.textContent = state.title;
+      segmentCountEl.textContent = `${state.segments.length} subtitle lines`;
+      renderTranscript(state.segments);
+
+      if (state.syncTimer) clearInterval(state.syncTimer);
+      state.syncTimer = setInterval(() => {
+        const t = localVideoPlayer.currentTime + state.syncOffset;
+        const active = state.segments.find((s) => t >= s.start && t <= s.end);
+        liveSubtitleText.textContent = active ? applyGlossary(active.text) : "...";
+      }, 80);
+
+      showToast("Local video translated!");
+    } catch (err) {
+      showToast(err.message || "Failed to translate file.", true);
+    } finally {
+      setLoading(false);
+    }
+  });
 
   // In-app Software Updater
   const checkUpdateBtn = document.getElementById("checkUpdateBtn");
