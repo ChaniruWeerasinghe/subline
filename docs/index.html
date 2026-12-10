@@ -504,32 +504,27 @@
     }
 
     .footer-gallery {
-      overflow: hidden;
-      width: 100%;
-      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
-    }
-
-    .footer-track {
-      display: flex;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 14px;
-      width: max-content;
-      animation: marqueeScroll 50s linear infinite;
+      align-items: center;
     }
 
     .footer-tile {
-      height: 92px;
-      flex-shrink: 0;
-      border-radius: 10px;
+      border-radius: 12px;
       overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .footer-tile:hover {
+      transform: translateY(-3px);
     }
 
     .footer-tile img {
-      height: 100%;
-      width: auto;
+      width: 100%;
+      height: auto;
       display: block;
-      border-radius: 10px;
+      border-radius: 12px;
     }
 
     .footer-bottom {
@@ -864,24 +859,10 @@
         </div>
       </div>
       <div class="footer-gallery" aria-hidden="true">
-        <div class="footer-track">
-          <div class="footer-tile"><img src="assets/showcase-1.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-5.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-9.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-14.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-18.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-22.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-3.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-12.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-1.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-5.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-9.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-14.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-18.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-22.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-3.jpg" alt="" /></div>
-          <div class="footer-tile"><img src="assets/showcase-12.jpg" alt="" /></div>
-        </div>
+        <div class="footer-tile"><img src="assets/showcase-1.jpg" alt="" /></div>
+        <div class="footer-tile"><img src="assets/showcase-5.jpg" alt="" /></div>
+        <div class="footer-tile"><img src="assets/showcase-14.jpg" alt="" /></div>
+        <div class="footer-tile"><img src="assets/showcase-22.jpg" alt="" /></div>
       </div>
       <div class="footer-bottom">
         <span>Developed by Chaniru Weerasinghe</span>
