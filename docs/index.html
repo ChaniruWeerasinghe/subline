@@ -261,6 +261,62 @@
 
     .faq-item p { font-size: 13.5px; color: var(--text-secondary); }
 
+    .showcase-wrap {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 28px;
+      align-items: center;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 28px;
+      overflow: hidden;
+    }
+
+    .showcase-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      aspect-ratio: 9 / 14;
+      animation: floatCard 5s ease-in-out infinite;
+      transition: transform 0.25s ease;
+    }
+
+    .showcase-card:hover {
+      transform: scale(1.02) translateY(-4px);
+    }
+
+    .showcase-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .showcase-sub-overlay {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      bottom: 16px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background-color: rgba(13, 17, 23, 0.85);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @media (max-width: 760px) {
+      .showcase-wrap { grid-template-columns: 1fr; }
+    }
+
     .site-footer {
       margin-top: 72px;
       padding-top: 36px;
@@ -431,6 +487,20 @@
         <span id="downloadLabel">Download for Windows (.exe)</span>
       </a>
       <p id="releaseMeta" class="release-meta">Checking latest release...</p>
+    </section>
+
+    <section id="showcase" class="section">
+      <div class="showcase-wrap">
+        <div class="showcase-card">
+          <img src="assets/showcase-1.jpg" alt="Donghua subtitle preview" />
+          <div class="showcase-sub-overlay">"You will forget everything that happened today."</div>
+        </div>
+        <div>
+          <h2 class="section-title">Made for Donghua, Anime &amp; More</h2>
+          <p class="section-sub">Whether it's a brand-new donghua trailer with no English subs or a foreign YouTube series, Subline overlays clean, readable English subtitles right on the video.</p>
+          <a class="download-btn" href="#quickstart">See How It Works</a>
+        </div>
+      </div>
     </section>
 
     <section id="modes" class="section">
