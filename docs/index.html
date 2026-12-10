@@ -333,13 +333,15 @@
     .gh-dropdown-wrap {
       position: relative;
       display: inline-block;
+      padding-bottom: 8px;
+      margin-bottom: -8px;
     }
 
     .gh-dropdown {
       position: absolute;
-      top: calc(100% + 8px);
+      top: 100%;
       left: 0;
-      min-width: 190px;
+      min-width: 210px;
       background-color: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
@@ -379,12 +381,22 @@
       font-size: 13px;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
       .footer-grid { grid-template-columns: 1fr 1fr; }
+      header { margin-bottom: 44px; }
+      .hero { margin-bottom: 52px; }
     }
 
-    @media (max-width: 480px) {
+    @media (max-width: 600px) {
+      .container { padding: 16px 14px 48px; }
+      .nav-links { display: none; }
+      .modes-grid,
+      .features,
+      .faq-grid,
       .footer-grid { grid-template-columns: 1fr; }
+      .mode-card,
+      .steps-card { padding: 20px; }
+      .download-btn { width: 100%; justify-content: center; }
     }
   </style>
 </head>
