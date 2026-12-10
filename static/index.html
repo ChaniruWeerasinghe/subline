@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subline — Chinese to English YouTube Subtitles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="dashboard">
+    <!-- Left Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="4" width="18" height="16" rx="4" />
+            <path d="M7 13h5M7 16h8" stroke="#14181D" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span class="brand-name">subline</span>
+      </div>
+
+      <nav class="side-nav" aria-label="Primary">
+        <button type="button" class="nav-item active" data-view="home">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z" />
+          </svg>
+          <span>Translator</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-section">
+        <div class="sidebar-section-title">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span>Recent Videos</span>
+        </div>
+        <div id="recentList" class="recent-list">
+          <div class="recent-empty">No recent translations yet</div>
+        </div>
+      </div>
+
+      <!-- Transcript Section (inside sidebar, scrollable) -->
+      <section id="workspaceSection" class="sidebar-transcript hidden">
+        <div class="section-header">
+          <h3>Transcript</h3>
+          <span class="section-hint">Click to jump</span>
+        </div>
+        <div id="transcriptList" class="transcript-list-side"></div>
+      </section>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar pywebview-drag-region">
+        <form id="translateForm" class="topbar-form" novalidate>
+          <!-- Custom Language Dropdown -->
+          <div class="custom-select pill-select" id="languageSelect" data-value="zh">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-label">Mandarin</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="custom-select-menu hidden" role="listbox">
+              <li role="option" data-value="zh" class="selected">Mandarin (zh)</li>
+              <li role="option" data-value="yue">Cantonese (yue)</li>
+              <li role="option" data-value="auto">Auto-detect</li>
+            </ul>
+          </div>
+
+          <!-- URL Search Pill -->
+          <div class="search-pill">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input
+              id="youtubeUrl"
+              name="youtubeUrl"
+              type="url"
+              placeholder="Paste YouTube URL..."
+              autocomplete="off"
+              spellcheck="false"
+              required
+            />
+            <button id="submitBtn" class="pill-submit-btn" type="submit">
+              <span class="btn-label">Translate</span>
+              <span class="btn-spinner hidden" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <!-- Custom Model Dropdown -->
+          <div class="custom-select pill-select" id="modelSelect" data-value="medium">
+            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+              <span class="custom-select-label">Medium</span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <ul class="custom-select-menu hidden" role="listbox">
+              <li role="option" data-value="small">Small (Fast)</li>
+              <li role="option" data-value="medium" class="selected">Medium (Balanced)</li>
+              <li role="option" data-value="large-v3">Large-v3 (Best)</li>
+            </ul>
+          </div>
+        </form>
+
+        <div class="topbar-actions">
+          <button id="groqBtn" class="pill-header-btn has-tooltip" type="button" data-tooltip="Groq Cloud (3–5s)">Groq: Off</button>
+          <button id="themeToggle" class="circle-btn has-tooltip" type="button" aria-label="Toggle color theme" data-tooltip="Toggle Theme">
+            <svg id="themeIconSun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg id="themeIconMoon" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+          <div id="windowControls" class="window-controls">
+            <button id="winMinBtn" class="win-btn has-tooltip" type="button" data-tooltip="Minimize" aria-label="Minimize">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+            <button id="winMaxBtn" class="win-btn has-tooltip" type="button" data-tooltip="Fullscreen" aria-label="Fullscreen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+            </button>
+            <button id="winCloseBtn" class="win-btn win-close has-tooltip" type="button" data-tooltip="Close" aria-label="Close">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <p id="urlWarning" class="field-warning hidden" role="alert"></p>
+
+      <!-- Progress Banner -->
+      <div id="progressBar" class="progress-banner hidden">
+        <div class="progress-top">
+          <div class="progress-label-group">
+            <div class="progress-dot"></div>
+            <span id="progressText">Preparing...</span>
+          </div>
+          <div class="progress-actions">
+            <span id="progressPercent" class="progress-percent">0%</span>
+            <button id="cancelBtn" class="cancel-btn" type="button">Cancel</button>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Hero / Featured Player Card -->
+      <section class="hero-card">
+        <div class="hero-badges">
+          <span id="badgeDuration" class="meta-pill">Ready</span>
+          <span id="badgeLang" class="meta-pill">Chinese → English</span>
+          <span id="badgeModel" class="meta-pill">Whisper</span>
+          <span id="badgeHardware" class="meta-pill">Detecting...</span>
+        </div>
+
+        <div id="heroEmpty" class="hero-empty">
+          <div class="hero-empty-content">
+            <h1>Chinese to English Subtitles</h1>
+            <p>Paste any YouTube URL above to transcribe Mandarin or Cantonese speech and generate accurate, synced English subtitles.</p>
+          </div>
+        </div>
+
+        <div id="playerStage" class="player-stage pos-bottom hidden">
+          <div id="playerContainer" class="player-container">
+            <div id="ytPlayer"></div>
+          </div>
+
+          <div id="liveSubtitleBox" class="hero-subtitle-bar hidden">
+            <div id="liveSubtitleText" class="live-subtitle-text">
+              <span class="live-subtitle-placeholder">Subtitles will appear here as the video plays.</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="subtitleControlsBar" class="subtitle-controls-bar hidden">
+          <div class="subtitle-controls">
+            <button id="posToggleBtn" class="sub-ctrl-btn" type="button" title="Subtitle position">Pos: Bottom</button>
+            <button id="dualToggleBtn" class="sub-ctrl-btn" type="button" title="Toggle Chinese + English">Dual: Off</button>
+            <button id="glossaryBtn" class="sub-ctrl-btn" type="button" title="Donghua Glossary / Name Fixer">Glossary</button>
+            <button id="fontDownBtn" class="sub-ctrl-btn" type="button" title="Smaller subtitles">A-</button>
+            <button id="fontUpBtn" class="sub-ctrl-btn" type="button" title="Larger subtitles">A+</button>
+            <button id="syncBackBtn" class="sub-ctrl-btn" type="button" title="Shift subtitles -0.5s">-0.5s</button>
+            <button id="syncFwdBtn" class="sub-ctrl-btn" type="button" title="Shift subtitles +0.5s">+0.5s</button>
+          </div>
+          <button id="fullscreenBtn" class="sub-ctrl-btn" type="button" title="Fullscreen with Subtitles">Fullscreen</button>
+        </div>
+
+        <div id="heroFooter" class="hero-footer hidden">
+          <div class="hero-title-group">
+            <h2 id="videoTitle">Video Title</h2>
+            <span id="segmentCount" class="hero-submeta">0 subtitle lines</span>
+          </div>
+          <div class="hero-export-pills">
+            <button id="toggleTranscriptBtn" class="pill-btn" type="button">Show Transcript</button>
+            <button id="downloadSrtBtn" class="pill-btn active" type="button">Download .SRT</button>
+            <button id="downloadVttBtn" class="pill-btn" type="button">Download .VTT</button>
+            <button id="copyTextBtn" class="pill-btn" type="button">Copy Text</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Model Download Consent Modal -->
+  <div id="consentModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+    <div class="modal-card">
+      <h3 id="consentTitle">Download Whisper Model?</h3>
+      <p id="consentMessage">This model is not cached on your device yet. Downloading it once uses internet data and is stored locally for future videos.</p>
+      <div class="modal-actions">
+        <button id="consentCancelBtn" class="pill-btn" type="button">Cancel</button>
+        <button id="consentConfirmBtn" class="pill-submit-btn" type="button">Download &amp; Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Donghua Glossary Modal -->
+  <div id="glossaryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="glossaryTitle">
+    <div class="modal-card">
+      <h3 id="glossaryTitle">Donghua Glossary</h3>
+      <p>Replace terms or character names across all subtitles (saved locally).</p>
+      <div class="glossary-inputs">
+        <input id="glossaryFind" type="text" placeholder="Find (e.g. Gao Yan)" />
+        <input id="glossaryReplace" type="text" placeholder="Replace (e.g. Xiao Yan)" />
+        <button id="glossaryAddBtn" class="pill-submit-btn" type="button">Add</button>
+      </div>
+      <div id="glossaryList" class="glossary-list"></div>
+      <div class="modal-actions">
+        <button id="glossaryCloseBtn" class="pill-btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Groq Cloud Modal -->
+  <div id="groqModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="groqTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="groqTitle">Groq Cloud (3–5s Fast Mode)</h3>
+        <button id="groqTurnOffBtn" class="sub-ctrl-btn" type="button">Turn Off</button>
+      </div>
+      <p>Paste your own free Groq API key to translate in ~3–5 seconds. Leave empty to use Local Whisper.</p>
+      <div class="groq-guide">
+        <strong>How to get a free key (30 sec):</strong>
+        <ol>
+          <li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a></li>
+          <li>Sign in with Google or GitHub</li>
+          <li>Click <strong>Create API Key</strong>, enter a name (e.g. <code>Subline</code>), set Expiration to <strong>No Expiration</strong>, and copy the <code>gsk_...</code> key</li>
+          <li>Paste it below and click <strong>Save Key</strong></li>
+        </ol>
+      </div>
+      <div class="glossary-inputs">
+        <input id="groqKeyInput" type="password" placeholder="gsk_..." autocomplete="off" />
+      </div>
+      <div class="modal-actions">
+        <button id="groqCancelBtn" class="pill-btn" type="button">Cancel</button>
+        <button id="groqSaveBtn" class="pill-submit-btn" type="button">Save &amp; Enable</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- First-Time Welcome Screen -->
+  <div id="welcomeOverlay" class="welcome-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-win-bar pywebview-drag-region">
+      <div class="window-controls">
+        <button id="welcomeMinBtn" class="win-btn has-tooltip" type="button" data-tooltip="Minimize" aria-label="Minimize">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button id="welcomeMaxBtn" class="win-btn has-tooltip" type="button" data-tooltip="Fullscreen" aria-label="Fullscreen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+        </button>
+        <button id="welcomeCloseBtn" class="win-btn win-close has-tooltip" type="button" data-tooltip="Close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="welcome-container">
+      <div class="welcome-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+              <rect x="3" y="4" width="18" height="16" rx="4" />
+              <path d="M7 13h5M7 16h8" stroke="#14181D" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <span class="brand-name">subline</span>
+        </div>
+        <h1 id="welcomeTitle">Welcome to Subline</h1>
+        <p>Watch any Chinese YouTube video or donghua with synced English subtitles. Pick a translation mode below to see how it works:</p>
+      </div>
+
+      <div class="welcome-grid">
+        <div class="welcome-options" role="tablist">
+          <button type="button" class="welcome-opt active" data-guide="groq">
+            <span class="welcome-opt-title">Groq Cloud (Recommended)</span>
+            <span class="welcome-opt-sub">~3–5 seconds per video • Free API key</span>
+          </button>
+          <button type="button" class="welcome-opt" data-guide="large">
+            <span class="welcome-opt-title">Local Whisper — Large-v3</span>
+            <span class="welcome-opt-sub">Highest local accuracy • ~3.0 GB download</span>
+          </button>
+          <button type="button" class="welcome-opt" data-guide="medium">
+            <span class="welcome-opt-title">Local Whisper — Medium</span>
+            <span class="welcome-opt-sub">Balanced speed &amp; accuracy • ~1.5 GB download</span>
+          </button>
+          <button type="button" class="welcome-opt" data-guide="small">
+            <span class="welcome-opt-title">Local Whisper — Small</span>
+            <span class="welcome-opt-sub">Fastest on CPU • ~500 MB download</span>
+          </button>
+        </div>
+
+        <div id="welcomeDetail" class="welcome-detail">
+          <h2 id="guideTitle">Groq Cloud (Recommended)</h2>
+          <p id="guideDesc" class="guide-desc">Sends the extracted audio to Groq's free Whisper Large-v3 cloud servers and returns English subtitles in ~3–5 seconds.</p>
+          <div class="guide-columns">
+            <div class="guide-box">
+              <h3>Pros</h3>
+              <ul id="guidePros">
+                <li>Translates a 5-minute video in ~3–5 seconds</li>
+                <li>Uses Whisper Large-v3 accuracy without heavy PC load</li>
+                <li>Zero model download (~3 GB saved)</li>
+              </ul>
+            </div>
+            <div class="guide-box">
+              <h3>Cons</h3>
+              <ul id="guideCons">
+                <li>Requires a free Groq API key (30 sec setup)</li>
+                <li>Free tier limit: 2 hours of audio per day</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="welcome-footer">
+        <button id="welcomeStartBtn" class="pill-submit-btn welcome-start-btn" type="button">Get Started →</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="/static/app.js"></script>
+</body>
+</html>
