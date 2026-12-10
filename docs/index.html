@@ -1054,39 +1054,35 @@
       const downloadBtn = document.getElementById("downloadBtn");
       const downloadLabel = document.getElementById("downloadLabel");
       const releaseMeta = document.getElementById("releaseMeta");
-
-      try {
-        const res = await fetch("https://api.github.com/repos/ChaniruWeerasinghe/Subline-PC-Releases/releases/latest");
-        if (!res.ok) throw new Error("No release yet");
-        const data = await res.json();
-        const exeAsset = (data.assets || []).find((a) => a.name.toLowerCase().endsWith(".exe"));
-        if (exeAsset) {
-          downloadBtn.href = exeAsset.browser_download_url;
-          const sizeMb = (exeAsset.size / (1024 * 1024)).toFixed(1);
-          downloadLabel.textContent = `Download ${data.tag_name} (.exe)`;
-          versionBadge.textContent = data.tag_name;
-          releaseMeta.textContent = `Windows 10/11 (64-bit) • ${sizeMb} MB`;
-        } else {
-          releaseMeta.textContent = `Latest: ${data.tag_name}`;
-        }
-      } catch {
-        releaseMeta.textContent = "Windows 10/11 (64-bit) • Standalone .exe";
-      }
-
       const releasesList = document.getElementById("releasesList");
+
       try {
-        const relRes = await fetch("https://api.github.com/repos/ChaniruWeerasinghe/Subline-PC-Releases/releases");
-        if (!relRes.ok) throw new Error("Failed");
-        const releases = await relRes.json();
+        const res = await fetch("https://api.github.com/repos/ChaniruWeerasinghe/Subline-PC-Releases/releases?per_page=6");
+        if (!res.ok) throw new Error("Failed");
+        const releases = await res.json();
+        const latest = releases[0];
+        if (latest) {
+          const exeAsset = (latest.assets || []).find((a) => a.name.toLowerCase().endsWith(".exe"));
+          if (exeAsset) {
+            downloadBtn.href = exeAsset.browser_download_url;
+            const sizeMb = (exeAsset.size / (1024 * 1024)).toFixed(1);
+            downloadLabel.textContent = `Download ${latest.tag_name} (.exe)`;
+            versionBadge.textContent = latest.tag_name;
+            releaseMeta.textContent = `Windows 10/11 (64-bit) • ${sizeMb} MB`;
+          } else {
+            releaseMeta.textContent = `Latest: ${latest.tag_name}`;
+          }
+        }
+
         releasesList.innerHTML = "";
-        releases.slice(0, 6).forEach((rel) => {
-          const setupAsset = (rel.assets || []).find((a) => a.name.toLowerCase().endsWith(".exe"));
+        releases.forEach((rel, idx) => {
+          const setupAsset = idx === 0 ? (rel.assets || []).find((a) => a.name.toLowerCase().endsWith(".exe")) : null;
           const dateStr = rel.published_at ? new Date(rel.published_at).toLocaleDateString() : "";
           const row = document.createElement("div");
           row.className = "release-row";
           row.innerHTML = `
             <div class="release-row-info">
-              <h4>${rel.tag_name} ${dateStr ? `<span style="color:var(--text-secondary);font-weight:400;font-size:12.5px;">• ${dateStr}</span>` : ""}</h4>
+              <h4>${rel.tag_name} ${idx === 0 ? '<span class="mode-tag" style="margin-left:6px;">Latest</span>' : ""} ${dateStr ? `<span style="color:var(--text-secondary);font-weight:400;font-size:12.5px;">• ${dateStr}</span>` : ""}</h4>
               <p>${(rel.body || "Windows release").replace(/\n/g, " ")}</p>
             </div>
             ${setupAsset ? `<a class="release-dl-btn" href="${setupAsset.browser_download_url}">Download .exe</a>` : ""}
@@ -1094,6 +1090,7 @@
           releasesList.appendChild(row);
         });
       } catch {
+        releaseMeta.textContent = "Windows 10/11 (64-bit) • Standalone .exe";
         releasesList.innerHTML = '<div class="release-row"><div class="release-row-info"><h4>Could not load releases</h4></div></div>';
       }
     })();
