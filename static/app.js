@@ -119,7 +119,18 @@
       const trigger = select.querySelector(".custom-select-trigger");
       const label = select.querySelector(".custom-select-label");
       const menu = select.querySelector(".custom-select-menu");
-      const options = menu.querySelectorAll("li");
+      const options = menu.querySelectorAll("li[role='option']");
+      const searchInput = menu.querySelector(".select-search-input");
+
+      if (searchInput) {
+        searchInput.addEventListener("click", (e) => e.stopPropagation());
+        searchInput.addEventListener("input", () => {
+          const q = searchInput.value.trim().toLowerCase();
+          options.forEach((opt) => {
+            opt.classList.toggle("hidden", !opt.textContent.toLowerCase().includes(q));
+          });
+        });
+      }
 
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();

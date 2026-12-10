@@ -68,10 +68,10 @@ class TranslateRequest(BaseModel):
     @field_validator("language")
     @classmethod
     def validate_language(cls, value: str) -> str:
-        allowed = {"zh", "yue", "auto"}
-        if value not in allowed:
-            raise ValueError("Language must be zh, yue, or auto.")
-        return value
+        cleaned = value.strip().lower()
+        if not cleaned or len(cleaned) > 10:
+            raise ValueError("Invalid language code.")
+        return cleaned
 
 
 class SubtitleSegment(BaseModel):
