@@ -506,22 +506,22 @@
     .footer-gallery {
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 10px;
+      gap: 12px;
+      align-items: center;
     }
 
     .footer-tile {
-      aspect-ratio: 16 / 10;
       border-radius: 10px;
       overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-surface);
+      border: none;
+      background-color: transparent;
     }
 
     .footer-tile img {
       width: 100%;
-      height: 100%;
-      object-fit: cover;
+      height: auto;
       display: block;
+      border-radius: 10px;
       transition: opacity 0.45s ease;
     }
 
