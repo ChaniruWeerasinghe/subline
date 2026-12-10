@@ -569,30 +569,39 @@
     }
 
     @media (max-width: 600px) {
-      .container {
-        padding: 16px 14px 48px;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
+      .container { padding: 14px 14px 40px; }
+      header { margin-bottom: 24px; padding-bottom: 14px; }
+      .nav-links { display: none; }
+      .hero { padding: 36px 18px; margin-bottom: 40px; border-radius: 18px; }
+      .hero h1 { font-size: 26px; }
+      .hero p { font-size: 14.5px; margin-bottom: 22px; }
+      .poster-card { width: 120px; height: 84px; }
+      .download-btn { width: 100%; justify-content: center; font-size: 14px; white-space: nowrap; }
+      .section { margin-bottom: 44px; }
       .modes-grid,
-      .features,
-      .faq-grid,
-      .footer-grid {
-        grid-template-columns: 1fr;
+      .faq-grid { grid-template-columns: 1fr; }
+      .features {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 12px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
       }
-
+      .features::-webkit-scrollbar { display: none; }
+      .feature-card {
+        flex: 0 0 80%;
+        scroll-snap-align: start;
+      }
       .mode-card,
-      .steps-card {
-        padding: 20px;
-      }
-
-      .download-btn {
-        width: 100%;
-        justify-content: center;
-      }
+      .steps-card { padding: 20px; }
+      .steps-card .hero-bg-marquee,
+      .site-footer .hero-bg-marquee { display: none; }
+      .site-footer { padding: 24px 18px; margin-top: 44px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .footer-col:first-child,
+      .footer-col:last-child { grid-column: 1 / -1; }
     }
   </style>
 </head>
