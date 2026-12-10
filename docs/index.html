@@ -23,6 +23,8 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background-color: var(--bg-page);
@@ -32,18 +34,20 @@
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 28px 24px 72px;
+      padding: 24px 24px 72px;
     }
 
     header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-bottom: 24px;
+      gap: 16px;
+      padding-bottom: 20px;
       border-bottom: 1px solid var(--border-subtle);
-      margin-bottom: 56px;
+      margin-bottom: 64px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -53,13 +57,28 @@
       font-size: 20px;
       font-weight: 700;
       letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--text-primary);
     }
 
-    .brand-icon {
-      width: 28px;
-      height: 28px;
-      color: var(--accent);
+    .brand-icon { width: 28px; height: 28px; color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
     }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover { color: var(--text-primary); }
 
     .version-pill {
       padding: 6px 14px;
@@ -73,12 +92,12 @@
 
     .hero {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 64px;
+      max-width: 700px;
+      margin: 0 auto 72px;
     }
 
     .hero h1 {
-      font-size: clamp(32px, 5vw, 46px);
+      font-size: clamp(32px, 5vw, 48px);
       font-weight: 700;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -89,14 +108,6 @@
       font-size: 16.5px;
       color: var(--text-secondary);
       margin-bottom: 32px;
-    }
-
-    .cta-group {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
     }
 
     .download-btn {
@@ -125,31 +136,84 @@
       margin-top: 14px;
     }
 
+    .section { margin-bottom: 68px; }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      font-size: 14.5px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .mode-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mode-card.highlight { border-color: var(--accent); }
+
+    .mode-tag {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      color: var(--accent);
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .mode-card h3 { font-size: 18px; font-weight: 600; }
+
+    .mode-card p { font-size: 14px; color: var(--text-secondary); }
+
+    .mode-card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+
     .features {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
-      margin-bottom: 56px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
     }
 
     .feature-card {
       background-color: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: 18px;
-      padding: 24px;
+      padding: 22px;
     }
 
     .feature-card h3 {
-      font-size: 16px;
+      font-size: 15.5px;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       color: var(--accent);
     }
 
-    .feature-card p {
-      font-size: 14px;
-      color: var(--text-secondary);
-    }
+    .feature-card p { font-size: 13.5px; color: var(--text-secondary); }
 
     .steps-card {
       background-color: var(--bg-panel);
@@ -158,90 +222,176 @@
       padding: 28px;
     }
 
-    .steps-card h2 {
-      font-size: 20px;
-      font-weight: 600;
-      margin-bottom: 16px;
-    }
-
     .steps-card ol {
       padding-left: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       color: var(--text-secondary);
       font-size: 14.5px;
     }
 
-    .steps-card strong {
-      color: var(--text-primary);
+    .steps-card strong { color: var(--text-primary); }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
     }
+
+    .faq-item {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .faq-item h4 { font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+
+    .faq-item p { font-size: 13.5px; color: var(--text-secondary); }
 
     footer {
       margin-top: 64px;
       padding-top: 24px;
       border-top: 1px solid var(--border-subtle);
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
       font-size: 13px;
       color: var(--text-secondary);
     }
+
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="brand">
+      <a class="brand" href="#">
         <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor">
           <rect x="3" y="4" width="18" height="16" rx="4" />
           <path d="M7 13h5M7 16h8" stroke="#14181D" stroke-width="2" stroke-linecap="round" />
         </svg>
         <span>subline</span>
-      </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#modes">Modes</a>
+        <a href="#features">Features</a>
+        <a href="#quickstart">Quick Start</a>
+        <a href="#faq">FAQ</a>
+      </nav>
       <span id="versionBadge" class="version-pill">Windows x64</span>
     </header>
 
     <section class="hero">
       <h1>Watch Chinese YouTube &amp; Donghua with English Subtitles</h1>
       <p>Paste any Chinese YouTube link, generate synced English subtitles in seconds, and watch right inside a clean, distraction-free Windows player.</p>
-      <div class="cta-group">
-        <a id="downloadBtn" class="download-btn" href="https://github.com/ChaniruWeerasinghe/Subline-PC-Releases/releases/latest" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <polyline points="7 10 12 15 17 10" />
-            <line x1="12" y1="15" x2="12" y2="3" />
-          </svg>
-          <span id="downloadLabel">Download for Windows (.exe)</span>
-        </a>
-      </div>
+      <a id="downloadBtn" class="download-btn" href="https://github.com/ChaniruWeerasinghe/Subline-PC-Releases/releases/latest" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+          <polyline points="7 10 12 15 17 10" />
+          <line x1="12" y1="15" x2="12" y2="3" />
+        </svg>
+        <span id="downloadLabel">Download for Windows (.exe)</span>
+      </a>
       <p id="releaseMeta" class="release-meta">Checking latest release...</p>
     </section>
 
-    <section class="features">
-      <div class="feature-card">
-        <h3>3–5 Second Cloud Mode</h3>
-        <p>Connect your own free Groq API key for near-instant Whisper Large-v3 translations, or run 100% offline on your PC.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Fullscreen + Dual Subtitles</h3>
-        <p>Watch in true fullscreen with English (or Chinese + English) subtitles overlaid cleanly on top of the video.</p>
-      </div>
-      <div class="feature-card">
-        <h3>Donghua Glossary &amp; Export</h3>
-        <p>Save custom character name replacements and export standard .SRT or .VTT subtitle files in one click.</p>
+    <section id="modes" class="section">
+      <h2 class="section-title">Two Ways to Translate</h2>
+      <p class="section-sub">Choose speed with Groq Cloud or 100% offline privacy on your own PC.</p>
+      <div class="modes-grid">
+        <div class="mode-card highlight">
+          <span class="mode-tag">Recommended</span>
+          <h3>Groq Cloud (3–5 Seconds)</h3>
+          <p>Uses Groq's free Whisper Large-v3 cloud API so even a regular laptop translates a 5-minute episode in seconds.</p>
+          <ul>
+            <li>3–5 seconds per video</li>
+            <li>Zero model downloads (~3 GB saved)</li>
+            <li>Free tier: 2 hours of audio per day</li>
+          </ul>
+        </div>
+        <div class="mode-card">
+          <span class="mode-tag">Offline &amp; Unlimited</span>
+          <h3>Local Whisper (GPU / CPU)</h3>
+          <p>Runs Whisper directly on your Windows PC with Small, Medium, or Large-v3 models.</p>
+          <ul>
+            <li>100% private with no daily limits</li>
+            <li>Auto-uses NVIDIA GPU if available</li>
+            <li>Word-level voice timestamp snapping</li>
+          </ul>
+        </div>
       </div>
     </section>
 
-    <section class="steps-card">
-      <h2>Quick Start</h2>
-      <ol>
-        <li>Download <strong>Subline.exe</strong> above and double-click to open (no Python or setup needed).</li>
-        <li>Paste any Chinese YouTube or donghua URL and click <strong>Translate</strong>.</li>
-        <li>Watch with live-synced English subtitles, or click <strong>Fullscreen</strong> for cinema mode.</li>
-      </ol>
+    <section id="features" class="section">
+      <h2 class="section-title">Built for Watching</h2>
+      <p class="section-sub">Everything you need for Chinese donghua, trailers, and YouTube videos.</p>
+      <div class="features">
+        <div class="feature-card">
+          <h3>Fullscreen with Subtitles</h3>
+          <p>Watch in true fullscreen with English subtitles overlaid cleanly on top of the video.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Dual Subtitles (ZH + EN)</h3>
+          <p>Toggle original Chinese characters above the English translation whenever you want.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Donghua Glossary</h3>
+          <p>Save custom character name and cultivation term replacements across all subtitles.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Live Timing &amp; Size Controls</h3>
+          <p>Adjust subtitle font size (`A-` / `A+`) and nudge timing (`-0.5s` / `+0.5s`) while watching.</p>
+        </div>
+        <div class="feature-card">
+          <h3>One-Click .SRT &amp; .VTT</h3>
+          <p>Export standard subtitle files or copy the full English script in one click.</p>
+        </div>
+        <div class="feature-card">
+          <h3>In-App Updates</h3>
+          <p>Click Check Updates inside the sidebar anytime to grab the newest Windows release.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <h2 class="section-title">Quick Start</h2>
+      <p class="section-sub">No Python, no terminal, and no technical setup required.</p>
+      <div class="steps-card">
+        <ol>
+          <li>Download <strong>Subline.exe</strong> above and double-click to launch.</li>
+          <li>Optional: Click <strong>Groq: Off</strong> in the top-right and follow the 30-second guide to paste your free Groq key.</li>
+          <li>Paste any Chinese YouTube URL, click <strong>Translate</strong>, and watch with synced English subtitles.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <h2 class="section-title">FAQ</h2>
+      <p class="section-sub">Quick answers for first-time users.</p>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Do I need Python or coding tools?</h4>
+          <p>No. Subline.exe is a standalone Windows application — just download and double-click.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Is Subline free?</h4>
+          <p>Yes. Both Local Whisper and Groq's free tier (2 hours of audio/day) are completely free.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Where is my data saved?</h4>
+          <p>Your recent videos, glossary, and settings are saved locally in your user folder under <code>.subline</code>.</p>
+        </div>
+      </div>
     </section>
 
     <footer>
-      Subline for Windows &bull; Built for clean, accurate Chinese-to-English subtitles
+      <span>Subline for Windows 10/11 (64-bit)</span>
+      <a href="https://github.com/ChaniruWeerasinghe/Subline-PC-Releases/releases" target="_blank" rel="noopener">View All Releases</a>
     </footer>
   </div>
 
