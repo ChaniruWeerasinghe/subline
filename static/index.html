@@ -30,12 +30,12 @@
           </svg>
           <span>Translator</span>
         </button>
-        <button id="checkUpdateBtn" type="button" class="nav-item">
+        <input id="localFileInput" type="file" accept="video/*,.mkv" class="hidden" />
+        <button id="localFileBtn" type="button" class="nav-item">
           <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
-            <polyline points="21 3 21 8 16 8" />
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
           </svg>
-          <span>Check Updates</span>
+          <span>Local Video</span>
         </button>
       </nav>
 
@@ -67,31 +67,6 @@
       <!-- Top Bar -->
       <header class="topbar pywebview-drag-region">
         <form id="translateForm" class="topbar-form" novalidate>
-          <!-- Custom Language Dropdown -->
-          <div class="custom-select pill-select" id="languageSelect" data-value="zh">
-            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="custom-select-label">Mandarin</span>
-              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <ul class="custom-select-menu hidden" role="listbox">
-              <li class="select-search-wrap"><input type="text" class="select-search-input" placeholder="Search language..." autocomplete="off" /></li>
-              <li role="option" data-value="zh" class="selected">Mandarin (zh)</li>
-              <li role="option" data-value="yue">Cantonese (yue)</li>
-              <li role="option" data-value="ja">Japanese (ja)</li>
-              <li role="option" data-value="ko">Korean (ko)</li>
-              <li role="option" data-value="es">Spanish (es)</li>
-              <li role="option" data-value="fr">French (fr)</li>
-              <li role="option" data-value="de">German (de)</li>
-              <li role="option" data-value="hi">Hindi (hi)</li>
-              <li role="option" data-value="ta">Tamil (ta)</li>
-              <li role="option" data-value="si">Sinhala (si)</li>
-              <li role="option" data-value="ar">Arabic (ar)</li>
-              <li role="option" data-value="auto">Auto-detect</li>
-            </ul>
-          </div>
-
           <!-- URL Search Pill -->
           <div class="search-pill">
             <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -112,27 +87,38 @@
               <span class="btn-spinner hidden" aria-hidden="true"></span>
             </button>
           </div>
-
-          <!-- Custom Model Dropdown -->
-          <div class="custom-select pill-select" id="modelSelect" data-value="medium">
-            <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
-              <span class="custom-select-label">Medium</span>
-              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <ul class="custom-select-menu hidden" role="listbox">
-              <li role="option" data-value="small">Small (Fast)</li>
-              <li role="option" data-value="medium" class="selected">Medium (Balanced)</li>
-              <li role="option" data-value="large-v3">Large-v3 (Best)</li>
-            </ul>
-          </div>
         </form>
 
         <div class="topbar-actions">
-          <input id="localFileInput" type="file" accept="video/*,.mkv" class="hidden" />
-          <button id="localFileBtn" class="pill-header-btn has-tooltip" type="button" data-tooltip="Open local .mp4 / .mkv">Local File</button>
-          <button id="groqBtn" class="pill-header-btn has-tooltip" type="button" data-tooltip="Groq Cloud (3–5s)">Groq: Off</button>
+          <div class="settings-wrap">
+            <button id="settingsBtn" class="circle-btn has-tooltip" type="button" aria-label="Settings" data-tooltip="Settings">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </button>
+            <div id="settingsDropdown" class="settings-dropdown hidden">
+              <div class="settings-dd-head">
+                <span>Subline</span>
+                <span class="settings-ver">v1.0.1</span>
+              </div>
+              <p id="updateStatusText" class="settings-status">Up to date</p>
+              <div id="updateProgressWrap" class="hidden">
+                <div class="progress-track" style="margin-bottom:6px;">
+                  <div id="updateProgressFill" class="progress-fill" style="width:0%"></div>
+                </div>
+                <p id="updateProgressText" class="settings-status">0 MB / 0 MB (0%)</p>
+              </div>
+              <button id="checkUpdateBtn" class="pill-submit-btn" type="button" style="width:100%;justify-content:center;">Check for Updates</button>
+            </div>
+          </div>
+          <button id="infoBtn" class="circle-btn has-tooltip" type="button" aria-label="Info" data-tooltip="About &amp; Shortcuts">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+          </button>
           <button id="themeToggle" class="circle-btn has-tooltip" type="button" aria-label="Toggle color theme" data-tooltip="Toggle Theme">
             <svg id="themeIconSun" class="icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="4"></circle>
@@ -156,6 +142,55 @@
         </div>
       </header>
 
+      <!-- Options Strip Below Header -->
+      <div class="options-strip">
+        <div class="custom-select pill-select" id="languageSelect" data-value="zh">
+          <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="custom-select-label">Mandarin</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="custom-select-menu hidden" role="listbox">
+            <li class="select-search-wrap"><input type="text" class="select-search-input" placeholder="Search language..." autocomplete="off" /></li>
+            <li role="option" data-value="zh" class="selected">Mandarin (zh)</li>
+            <li role="option" data-value="yue">Cantonese (yue)</li>
+            <li role="option" data-value="ja">Japanese (ja)</li>
+            <li role="option" data-value="ko">Korean (ko)</li>
+            <li role="option" data-value="es">Spanish (es)</li>
+            <li role="option" data-value="fr">French (fr)</li>
+            <li role="option" data-value="de">German (de)</li>
+            <li role="option" data-value="hi">Hindi (hi)</li>
+            <li role="option" data-value="ta">Tamil (ta)</li>
+            <li role="option" data-value="si">Sinhala (si)</li>
+            <li role="option" data-value="ar">Arabic (ar)</li>
+            <li role="option" data-value="auto">Auto-detect</li>
+          </ul>
+        </div>
+
+        <div class="custom-select pill-select" id="modelSelect" data-value="medium">
+          <button type="button" class="custom-select-trigger" aria-haspopup="listbox" aria-expanded="false">
+            <span class="custom-select-label">Medium</span>
+            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <ul class="custom-select-menu hidden" role="listbox">
+            <li role="option" data-value="small">Small (Fast)</li>
+            <li role="option" data-value="medium" class="selected">Medium (Balanced)</li>
+            <li role="option" data-value="large-v3">Large-v3 (Best)</li>
+          </ul>
+        </div>
+
+        <button id="groqBtn" class="pill-header-btn has-tooltip" type="button" data-tooltip="Groq Cloud (3–5s)">Groq: Off</button>
+        <div class="hero-badges" style="margin-left:auto;">
+          <span id="badgeDuration" class="meta-pill">Ready</span>
+          <span id="badgeLang" class="meta-pill">Any Language → English</span>
+          <span id="badgeModel" class="meta-pill">Whisper</span>
+          <span id="badgeHardware" class="meta-pill">Detecting...</span>
+        </div>
+      </div>
+
       <p id="urlWarning" class="field-warning hidden" role="alert"></p>
 
       <!-- Progress Banner -->
@@ -177,24 +212,30 @@
 
       <!-- Hero / Featured Player Card -->
       <section class="hero-card">
-        <div class="hero-badges">
-          <span id="badgeDuration" class="meta-pill">Ready</span>
-          <span id="badgeLang" class="meta-pill">Chinese → English</span>
-          <span id="badgeModel" class="meta-pill">Whisper</span>
-          <span id="badgeHardware" class="meta-pill">Detecting...</span>
-        </div>
 
         <div id="heroEmpty" class="hero-empty">
+          <video id="heroBgVideo" class="hero-bg-video" src="/static/hero-bg.mp4" autoplay muted playsinline></video>
+          <div class="hero-bg-overlay" aria-hidden="true"></div>
           <div class="hero-empty-content">
-            <h1>Chinese to English Subtitles</h1>
-            <p>Paste any YouTube URL above to transcribe Mandarin or Cantonese speech and generate accurate, synced English subtitles.</p>
+            <h1 id="heroEmptyTitle">YouTube &amp; Video Subtitles</h1>
+            <p id="heroEmptySub">Paste any foreign YouTube URL above or open a Local Video to generate synced English subtitles.</p>
+          </div>
+          <div id="heroLogoOverlay" class="hero-logo-overlay hidden" aria-hidden="true">
+            <div class="brand-icon hero-logo-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="4" width="18" height="16" rx="4" />
+                <path d="M7 13h5M7 16h8" stroke="#14181D" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span id="heroLogoText" class="hero-logo-text"></span><span class="hero-logo-cursor">|</span>
           </div>
         </div>
 
         <div id="playerStage" class="player-stage pos-bottom hidden">
           <div id="playerContainer" class="player-container">
             <div id="ytPlayer"></div>
-            <video id="localVideoPlayer" controls class="hidden" style="position:absolute;inset:0;width:100%;height:100%;background:#000;"></video>
+            <div id="videoClickShield" class="video-click-shield"></div>
+            <video id="localVideoPlayer" class="hidden" style="position:absolute;inset:0;width:100%;height:100%;background:#000;"></video>
           </div>
 
           <div id="liveSubtitleBox" class="hero-subtitle-bar hidden">
@@ -202,34 +243,92 @@
               <span class="live-subtitle-placeholder">Subtitles will appear here as the video plays.</span>
             </div>
           </div>
+
+          <!-- Custom Subline Player Control Bar -->
+          <div id="customControls" class="custom-player-bar hidden">
+            <div class="cpb-left">
+              <button id="cpbPlayBtn" class="cpb-btn" type="button" title="Play / Pause">
+                <svg id="cpbPlayIcon" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                <svg id="cpbPauseIcon" class="hidden" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </button>
+              <button id="cpbBackBtn" class="cpb-btn cpb-text" type="button" title="Back 10s">-10s</button>
+              <button id="cpbFwdBtn" class="cpb-btn cpb-text" type="button" title="Forward 10s">+10s</button>
+              <button id="cpbMuteBtn" class="cpb-btn" type="button" title="Mute / Unmute">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              </button>
+              <span id="cpbTime" class="cpb-time">00:00 / 00:00</span>
+            </div>
+
+            <div class="cpb-center">
+              <input id="cpbSeek" class="cpb-seek" type="range" min="0" max="100" value="0" step="0.1" />
+            </div>
+
+            <div class="cpb-right">
+              <button id="cpbSpeedBtn" class="cpb-btn cpb-text" type="button" title="Playback Speed">1x</button>
+              <button id="fullscreenBtn" class="pill-submit-btn cpb-fs-btn" type="button">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <polyline points="9 21 3 21 3 15"></polyline>
+                  <line x1="21" y1="3" x2="14" y2="10"></line>
+                  <line x1="3" y1="21" x2="10" y2="14"></line>
+                </svg>
+                <span>Fullscreen</span>
+              </button>
+              <div class="more-menu-wrap">
+                <button id="moreMenuBtn" class="cpb-btn" type="button" title="Subtitle &amp; Export Options">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+                </button>
+                <div id="moreMenuDropdown" class="more-menu-dropdown hidden">
+                  <div class="menu-item-row">
+                    <span>Position</span>
+                    <button id="posToggleBtn" class="sub-ctrl-btn" type="button">Pos: Bottom</button>
+                  </div>
+                  <div class="menu-item-row">
+                    <span>Style</span>
+                    <button id="styleToggleBtn" class="sub-ctrl-btn" type="button">Style: Dark</button>
+                  </div>
+                  <div class="menu-item-row">
+                    <span>Dual Subtitles</span>
+                    <button id="dualToggleBtn" class="sub-ctrl-btn" type="button">Dual: Off</button>
+                  </div>
+                  <div class="menu-item-row">
+                    <span>Text Size</span>
+                    <div class="menu-pair">
+                      <button id="fontDownBtn" class="sub-ctrl-btn" type="button">A-</button>
+                      <button id="fontUpBtn" class="sub-ctrl-btn" type="button">A+</button>
+                    </div>
+                  </div>
+                  <div class="menu-item-row">
+                    <span>Timing Offset</span>
+                    <div class="menu-pair">
+                      <button id="syncBackBtn" class="sub-ctrl-btn" type="button">-0.5s</button>
+                      <button id="syncFwdBtn" class="sub-ctrl-btn" type="button">+0.5s</button>
+                    </div>
+                  </div>
+                  <div class="menu-divider"></div>
+                  <button id="glossaryBtn" class="menu-full-btn" type="button">Donghua Glossary</button>
+                  <button id="toggleTranscriptBtn" class="menu-full-btn" type="button">Show Transcript</button>
+                  <div class="menu-divider"></div>
+                  <div class="menu-item-row">
+                    <span>Export</span>
+                    <div class="menu-pair">
+                      <button id="downloadSrtBtn" class="sub-ctrl-btn" type="button">.SRT</button>
+                      <button id="downloadVttBtn" class="sub-ctrl-btn" type="button">.VTT</button>
+                      <button id="copyTextBtn" class="sub-ctrl-btn" type="button">Copy</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div id="subtitleControlsBar" class="subtitle-controls-bar hidden">
-          <div class="subtitle-controls">
-            <button id="posToggleBtn" class="sub-ctrl-btn" type="button" title="Subtitle position">Pos: Bottom</button>
-            <button id="styleToggleBtn" class="sub-ctrl-btn" type="button" title="Subtitle style">Style: Dark</button>
-            <button id="dualToggleBtn" class="sub-ctrl-btn" type="button" title="Toggle Chinese + English">Dual: Off</button>
-            <button id="glossaryBtn" class="sub-ctrl-btn" type="button" title="Donghua Glossary / Name Fixer">Glossary</button>
-            <button id="fontDownBtn" class="sub-ctrl-btn" type="button" title="Smaller subtitles">A-</button>
-            <button id="fontUpBtn" class="sub-ctrl-btn" type="button" title="Larger subtitles">A+</button>
-            <button id="syncBackBtn" class="sub-ctrl-btn" type="button" title="Shift subtitles -0.5s">-0.5s</button>
-            <button id="syncFwdBtn" class="sub-ctrl-btn" type="button" title="Shift subtitles +0.5s">+0.5s</button>
-          </div>
-          <button id="fullscreenBtn" class="sub-ctrl-btn" type="button" title="Fullscreen with Subtitles">Fullscreen</button>
+          <h2 id="videoTitle">Video Title</h2>
+          <span id="segmentCount" class="hero-submeta">0 subtitle lines</span>
         </div>
 
-        <div id="heroFooter" class="hero-footer hidden">
-          <div class="hero-title-group">
-            <h2 id="videoTitle">Video Title</h2>
-            <span id="segmentCount" class="hero-submeta">0 subtitle lines</span>
-          </div>
-          <div class="hero-export-pills">
-            <button id="toggleTranscriptBtn" class="pill-btn" type="button">Show Transcript</button>
-            <button id="downloadSrtBtn" class="pill-btn active" type="button">Download .SRT</button>
-            <button id="downloadVttBtn" class="pill-btn" type="button">Download .VTT</button>
-            <button id="copyTextBtn" class="pill-btn" type="button">Copy Text</button>
-          </div>
-        </div>
+        <div id="heroFooter" class="hidden"></div>
       </section>
     </div>
   </div>
@@ -365,6 +464,94 @@
 
       <div class="welcome-footer">
         <button id="welcomeStartBtn" class="pill-submit-btn welcome-start-btn" type="button">Get Started →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-card">
+      <h3 id="settingsTitle">Settings</h3>
+      <div class="groq-guide">
+        <strong>Software Updates</strong>
+        <p id="updateStatusText" style="margin-top:4px;">Current version: v1.0.0</p>
+      </div>
+      <div class="modal-actions" style="justify-content:space-between;">
+        <button id="checkUpdateBtn" class="pill-submit-btn" type="button">Check for Updates</button>
+        <button id="settingsCloseBtn" class="pill-btn" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Info Page -->
+  <div id="infoModal" class="welcome-overlay info-page hidden" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="welcome-win-bar pywebview-drag-region" style="justify-content:space-between;">
+      <button id="infoCloseBtn" class="circle-btn has-tooltip" type="button" data-tooltip="Back" aria-label="Back">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+      <div class="window-controls">
+        <button class="win-btn has-tooltip" type="button" data-tooltip="Minimize" onclick="window.pywebview?.api?.minimize()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </button>
+        <button class="win-btn has-tooltip" type="button" data-tooltip="Fullscreen" onclick="window.pywebview?.api?.toggle_maximize()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+        </button>
+        <button class="win-btn win-close has-tooltip" type="button" data-tooltip="Close" onclick="window.pywebview?.api?.close()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="info-container">
+      <div class="info-hero">
+        <div>
+          <span class="settings-ver">v1.0.1 &bull; Windows x64</span>
+          <h1 id="infoTitle">About Subline</h1>
+          <p class="info-lead">Fast, accurate YouTube &amp; local video subtitle translator supporting 99+ languages.</p>
+        </div>
+        <button id="reopenWelcomeBtn" class="pill-submit-btn" type="button">Welcome Guide</button>
+      </div>
+
+      <div class="info-sections">
+        <div class="info-block">
+          <h3>Modes</h3>
+          <ul>
+            <li><strong>Groq Cloud:</strong> ~3–5s per video using your free Groq key.</li>
+            <li><strong>Local Whisper:</strong> Offline &amp; unlimited on GPU or CPU.</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Shortcuts</h3>
+          <ul>
+            <li><strong>F</strong> — Fullscreen with subtitles</li>
+            <li><strong>Space</strong> — Play / Pause &bull; <strong>[ / ]</strong> — Sync (-0.5s / +0.5s)</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Data &amp; Export</h3>
+          <ul>
+            <li>Saved locally in <code>~/.subline/</code> (no tracking).</li>
+            <li>Export <code>.SRT</code>, <code>.VTT</code>, or copy plain text.</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Developer</h3>
+          <ul>
+            <li><strong>Developed by Chaniru Weerasinghe</strong></li>
+            <li>
+              <a href="https://github.com/ChaniruWeerasinghe" target="_blank">GitHub</a> &bull;
+              <a href="https://github.com/Chanii2024" target="_blank">Legacy GitHub</a> &bull;
+              <a href="https://www.linkedin.com/in/chaniru-weerasinghe-36aa2a326/" target="_blank">LinkedIn</a> &bull;
+              <a href="https://www.instagram.com/chaniruweerasinghe" target="_blank">Instagram</a> &bull;
+              <a href="https://web.facebook.com/Chanii2003/" target="_blank">Facebook</a>
+            </li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>

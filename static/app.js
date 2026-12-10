@@ -204,7 +204,11 @@
 
     const vid = extractVideoId(val);
     if (vid && state.segments.length === 0) {
-      heroEmpty.classList.add("hidden");
+      localVideoPlayer?.pause();
+    localVideoPlayer?.classList.add("hidden");
+    document.getElementById("ytPlayer")?.classList.remove("hidden");
+
+    heroEmpty.classList.add("hidden");
       playerStage.classList.remove("hidden");
       loadYouTubePlayer(vid);
     }
@@ -240,10 +244,13 @@
     if (window.YT && window.YT.Player) {
       state.player = new window.YT.Player("ytPlayer", {
         videoId,
-        playerVars: { rel: 0, modestbranding: 1 },
+        playerVars: { controls: 0, disablekb: 1, rel: 0, modestbranding: 1, iv_load_policy: 3 },
         events: {
           onReady: () => startSubtitleSync(),
-          onStateChange: () => startSubtitleSync(),
+          onStateChange: (e) => {
+            startSubtitleSync();
+            updatePlayIcon(e.data === 1);
+          },
         },
       });
       startSubtitleSync();
@@ -383,10 +390,14 @@
     videoTitleEl.textContent = state.title;
     segmentCountEl.textContent = `${state.segments.length} subtitle lines`;
 
+    localVideoPlayer?.pause();
+    localVideoPlayer?.classList.add("hidden");
+    document.getElementById("ytPlayer")?.classList.remove("hidden");
+
     heroEmpty.classList.add("hidden");
     playerStage.classList.remove("hidden");
     liveSubtitleBox.classList.remove("hidden");
-    subtitleControlsBar.classList.remove("hidden");
+    customControls?.classList.remove("hidden");
     heroFooter.classList.remove("hidden");
     workspaceSection.classList.add("hidden");
     toggleTranscriptBtn.textContent = "Show Transcript";
@@ -638,6 +649,127 @@
       badgeHardware.textContent = "CPU";
     }
   }
+
+  // Custom Player Controls
+  const customControls = document.getElementById("customControls");
+  const videoClickShield = document.getElementById("videoClickShield");
+  const cpbPlayBtn = document.getElementById("cpbPlayBtn");
+  const cpbPlayIcon = document.getElementById("cpbPlayIcon");
+  const cpbPauseIcon = document.getElementById("cpbPauseIcon");
+  const cpbBackBtn = document.getElementById("cpbBackBtn");
+  const cpbFwdBtn = document.getElementById("cpbFwdBtn");
+  const cpbMuteBtn = document.getElementById("cpbMuteBtn");
+  const cpbTime = document.getElementById("cpbTime");
+  const cpbSeek = document.getElementById("cpbSeek");
+  const cpbSpeedBtn = document.getElementById("cpbSpeedBtn");
+
+  function updatePlayIcon(isPlaying) {
+    cpbPlayIcon?.classList.toggle("hidden", isPlaying);
+    cpbPauseIcon?.classList.toggle("hidden", !isPlaying);
+  }
+
+  function isLocalMode() {
+    return localVideoPlayer && !localVideoPlayer.classList.contains("hidden");
+  }
+
+  function togglePlayPause() {
+    if (isLocalMode()) {
+      if (localVideoPlayer.paused) {
+        localVideoPlayer.play();
+        updatePlayIcon(true);
+      } else {
+        localVideoPlayer.pause();
+        updatePlayIcon(false);
+      }
+      return;
+    }
+    if (!state.player || typeof state.player.getPlayerState !== "function") return;
+    if (state.player.getPlayerState() === 1) state.player.pauseVideo();
+    else state.player.playVideo();
+  }
+
+  cpbPlayBtn?.addEventListener("click", togglePlayPause);
+  videoClickShield?.addEventListener("click", togglePlayPause);
+  cpbBackBtn?.addEventListener("click", () => {
+    if (isLocalMode()) {
+      localVideoPlayer.currentTime = Math.max(0, localVideoPlayer.currentTime - 10);
+      return;
+    }
+    if (state.player?.getCurrentTime) state.player.seekTo(Math.max(0, state.player.getCurrentTime() - 10), true);
+  });
+  cpbFwdBtn?.addEventListener("click", () => {
+    if (isLocalMode()) {
+      localVideoPlayer.currentTime = Math.min(localVideoPlayer.duration || 0, localVideoPlayer.currentTime + 10);
+      return;
+    }
+    if (state.player?.getCurrentTime) state.player.seekTo(state.player.getCurrentTime() + 10, true);
+  });
+  cpbMuteBtn?.addEventListener("click", () => {
+    if (isLocalMode()) {
+      localVideoPlayer.muted = !localVideoPlayer.muted;
+      return;
+    }
+    if (!state.player?.isMuted) return;
+    if (state.player.isMuted()) state.player.unMute();
+    else state.player.mute();
+  });
+
+  const speedOptions = [1, 1.25, 1.5, 2, 0.5];
+  let speedIdx = 0;
+  cpbSpeedBtn?.addEventListener("click", () => {
+    speedIdx = (speedIdx + 1) % speedOptions.length;
+    const rate = speedOptions[speedIdx];
+    if (isLocalMode()) {
+      localVideoPlayer.playbackRate = rate;
+    } else {
+      state.player?.setPlaybackRate?.(rate);
+    }
+    cpbSpeedBtn.textContent = `${rate}x`;
+  });
+
+  cpbSeek?.addEventListener("input", () => {
+    if (isLocalMode()) {
+      const dur = localVideoPlayer.duration || 0;
+      if (dur > 0) localVideoPlayer.currentTime = (parseFloat(cpbSeek.value) / 100) * dur;
+      return;
+    }
+    if (!state.player?.getDuration) return;
+    const dur = state.player.getDuration();
+    if (dur > 0) state.player.seekTo((parseFloat(cpbSeek.value) / 100) * dur, true);
+  });
+
+  setInterval(() => {
+    if (isLocalMode()) {
+      const cur = localVideoPlayer.currentTime || 0;
+      const dur = localVideoPlayer.duration || 0;
+      if (dur > 0) {
+        cpbTime.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+        if (document.activeElement !== cpbSeek) {
+          cpbSeek.value = String((cur / dur) * 100);
+        }
+      }
+      return;
+    }
+    if (!state.player?.getCurrentTime || !state.player?.getDuration) return;
+    const cur = state.player.getCurrentTime();
+    const dur = state.player.getDuration();
+    if (dur > 0) {
+      cpbTime.textContent = `${formatTime(cur)} / ${formatTime(dur)}`;
+      if (document.activeElement !== cpbSeek) {
+        cpbSeek.value = String((cur / dur) * 100);
+      }
+    }
+  }, 250);
+
+  const moreMenuBtn = document.getElementById("moreMenuBtn");
+  const moreMenuDropdown = document.getElementById("moreMenuDropdown");
+
+  moreMenuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    moreMenuDropdown?.classList.toggle("hidden");
+  });
+  moreMenuDropdown?.addEventListener("click", (e) => e.stopPropagation());
+  document.addEventListener("click", () => moreMenuDropdown?.classList.add("hidden"));
 
   // Keyboard Shortcuts (F = Fullscreen, Space = Play/Pause, [ / ] = Sync)
   document.addEventListener("keydown", (e) => {
@@ -970,14 +1102,21 @@
       state.vtt = data.vtt || "";
       state.title = data.title || file.name;
 
-      heroEmpty.classList.add("hidden");
+      localVideoPlayer?.pause();
+    localVideoPlayer?.classList.add("hidden");
+    document.getElementById("ytPlayer")?.classList.remove("hidden");
+
+    heroEmpty.classList.add("hidden");
       playerStage.classList.remove("hidden");
       liveSubtitleBox.classList.remove("hidden");
-      subtitleControlsBar.classList.remove("hidden");
+      customControls?.classList.remove("hidden");
       heroFooter.classList.remove("hidden");
+      state.player?.pauseVideo?.();
       document.getElementById("ytPlayer").classList.add("hidden");
       localVideoPlayer.classList.remove("hidden");
       localVideoPlayer.src = URL.createObjectURL(file);
+      localVideoPlayer.play().catch(() => {});
+      updatePlayIcon(true);
       videoTitleEl.textContent = state.title;
       segmentCountEl.textContent = `${state.segments.length} subtitle lines`;
       renderTranscript(state.segments);
@@ -997,22 +1136,183 @@
     }
   });
 
-  // In-app Software Updater
+  // Settings Dropdown (slide-down below gear icon) & Info Modal
+  const settingsBtn = document.getElementById("settingsBtn");
+  const settingsDropdown = document.getElementById("settingsDropdown");
+  const updateStatusText = document.getElementById("updateStatusText");
+  const infoBtn = document.getElementById("infoBtn");
+  const infoModal = document.getElementById("infoModal");
+  const infoCloseBtn = document.getElementById("infoCloseBtn");
+  const reopenWelcomeBtn = document.getElementById("reopenWelcomeBtn");
+
+  settingsBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    settingsDropdown.classList.toggle("hidden");
+  });
+  settingsDropdown?.addEventListener("click", (e) => e.stopPropagation());
+  document.addEventListener("click", () => settingsDropdown?.classList.add("hidden"));
+
+  infoBtn?.addEventListener("click", () => infoModal.classList.remove("hidden"));
+  infoCloseBtn?.addEventListener("click", () => infoModal.classList.add("hidden"));
+  reopenWelcomeBtn?.addEventListener("click", () => {
+    infoModal.classList.add("hidden");
+    welcomeOverlay.classList.remove("hidden");
+  });
+
+  // In-app Software Updater (with real MB progress bar)
   const checkUpdateBtn = document.getElementById("checkUpdateBtn");
+  const updateProgressWrap = document.getElementById("updateProgressWrap");
+  const updateProgressFill = document.getElementById("updateProgressFill");
+  const updateProgressText = document.getElementById("updateProgressText");
+
   checkUpdateBtn?.addEventListener("click", async () => {
-    showToast("Checking for updates...");
+    updateStatusText.textContent = "Checking for updates...";
     try {
       const res = await fetch("/api/check-update");
       if (!res.ok) throw new Error("Update check failed.");
       const data = await res.json();
       if (data.has_update && data.url) {
-        showToast(`Update v${data.latest_version} available! Opening download...`);
-        window.open(data.url, "_blank");
+        updateStatusText.textContent = `Downloading v${data.latest_version}...`;
+        updateProgressWrap.classList.remove("hidden");
+        checkUpdateBtn.disabled = true;
+
+        const dlRes = await fetch(`/api/download-update?url=${encodeURIComponent(data.url)}`);
+        const reader = dlRes.body.getReader();
+        const decoder = new TextDecoder("utf-8");
+        let buf = "";
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          buf += decoder.decode(value, { stream: true });
+          const parts = buf.split("\n\n");
+          buf = parts.pop() || "";
+          for (const part of parts) {
+            const line = part.trim();
+            if (!line.startsWith("data: ")) continue;
+            const evt = JSON.parse(line.slice(6));
+            if (evt.type === "progress") {
+              updateProgressFill.style.width = `${evt.percent}%`;
+              updateProgressText.textContent = `${evt.mb_done} MB / ${evt.mb_total} MB (${evt.percent}%)`;
+            } else if (evt.type === "done") {
+              updateProgressFill.style.width = "100%";
+              updateStatusText.textContent = "Installer launched!";
+              showToast("Update downloaded — launching installer!");
+            } else if (evt.type === "error") {
+              throw new Error(evt.detail);
+            }
+          }
+        }
       } else {
+        updateStatusText.textContent = `You're on the latest version (v${data.current_version}).`;
         showToast(`You're on the latest version (v${data.current_version}).`);
       }
     } catch {
+      updateStatusText.textContent = "Could not check for updates.";
       showToast("Could not check for updates.", true);
+    } finally {
+      checkUpdateBtn.disabled = false;
+    }
+  });
+
+  // Sync hero overlay text with 28s background video loop
+  const heroBgVideo = document.getElementById("heroBgVideo");
+  const heroEmptyTitle = document.getElementById("heroEmptyTitle");
+  const heroEmptySub = document.getElementById("heroEmptySub");
+  const heroEmptyContent = document.querySelector(".hero-empty-content");
+  const HERO_SLIDES = [
+    { start: 0, title: "YouTube & Video Subtitles", sub: "Paste any foreign YouTube URL above or open a Local Video." },
+    { start: 4, title: "99+ Languages → English", sub: "Built for Chinese donghua, anime, K-dramas, Spanish, and more." },
+    { start: 8, title: "3–5 Second Fast Mode", sub: "Turn on Groq Cloud for near-instant translations." },
+    { start: 12, title: "Offline & Unlimited", sub: "Run Whisper locally on your GPU or CPU with no daily limits." },
+    { start: 16, title: "Cinema Fullscreen", sub: "Watch with live English or Dual ZH+EN subtitles right on the video." },
+    { start: 20, title: "Donghua Glossary", sub: "Save custom character names so they stay consistent every episode." },
+    { start: 24, title: "One-Click Export", sub: "Download .SRT or .VTT files, or copy the full English script." },
+  ];
+  let lastHeroSlide = 0;
+  let playingSecondClip = false;
+
+  heroBgVideo?.addEventListener("timeupdate", () => {
+    if (playingSecondClip) return;
+    const t = heroBgVideo.currentTime || 0;
+    let idx = 0;
+    for (let i = HERO_SLIDES.length - 1; i >= 0; i--) {
+      if (t >= HERO_SLIDES[i].start) {
+        idx = i;
+        break;
+      }
+    }
+    if (idx !== lastHeroSlide && heroEmptyContent) {
+      lastHeroSlide = idx;
+      heroEmptyContent.style.opacity = "0";
+      heroEmptyContent.style.transform = "translateY(6px)";
+      setTimeout(() => {
+        if (heroEmptyTitle) heroEmptyTitle.textContent = HERO_SLIDES[idx].title;
+        if (heroEmptySub) heroEmptySub.textContent = HERO_SLIDES[idx].sub;
+        heroEmptyContent.style.opacity = "1";
+        heroEmptyContent.style.transform = "translateY(0)";
+      }, 450);
+    }
+  });
+
+  const heroLogoOverlay = document.getElementById("heroLogoOverlay");
+  const heroLogoText = document.getElementById("heroLogoText");
+  let typeTimer = null;
+
+  function startLogoTypewriter() {
+    if (typeTimer) clearInterval(typeTimer);
+    const word = "subline";
+    let pos = 0;
+    let deleting = false;
+    let pauseTicks = 0;
+    if (heroLogoText) heroLogoText.textContent = "";
+
+    typeTimer = setInterval(() => {
+      if (!playingSecondClip) return;
+      if (pauseTicks > 0) {
+        pauseTicks--;
+        return;
+      }
+      if (!deleting) {
+        pos++;
+        if (heroLogoText) heroLogoText.textContent = word.slice(0, pos);
+        if (pos >= word.length) {
+          deleting = true;
+          pauseTicks = 8;
+        }
+      } else {
+        pos--;
+        if (heroLogoText) heroLogoText.textContent = word.slice(0, pos);
+        if (pos <= 0) {
+          deleting = false;
+          pauseTicks = 3;
+        }
+      }
+    }, 130);
+  }
+
+  heroBgVideo?.addEventListener("ended", () => {
+    playingSecondClip = !playingSecondClip;
+    if (playingSecondClip) {
+      if (heroEmptyContent) heroEmptyContent.style.opacity = "0";
+      heroLogoOverlay?.classList.remove("hidden");
+      startLogoTypewriter();
+      heroBgVideo.src = "/static/hero-bg-2.mp4";
+      heroBgVideo.play().catch(() => {});
+    } else {
+      if (typeTimer) {
+        clearInterval(typeTimer);
+        typeTimer = null;
+      }
+      heroLogoOverlay?.classList.add("hidden");
+      lastHeroSlide = 0;
+      if (heroEmptyTitle) heroEmptyTitle.textContent = HERO_SLIDES[0].title;
+      if (heroEmptySub) heroEmptySub.textContent = HERO_SLIDES[0].sub;
+      if (heroEmptyContent) {
+        heroEmptyContent.style.opacity = "1";
+        heroEmptyContent.style.transform = "translateY(0)";
+      }
+      heroBgVideo.src = "/static/hero-bg.mp4";
+      heroBgVideo.play().catch(() => {});
     }
   });
 

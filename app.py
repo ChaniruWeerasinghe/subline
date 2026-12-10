@@ -30,7 +30,7 @@ from faster_whisper import WhisperModel
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 
 app = FastAPI(title="Subline", description="Chinese-to-English YouTube Subtitle Generator")
 
@@ -453,7 +453,16 @@ async def translate_video_stream(payload: TranslateRequest):
             )
             event_queue.put({"type": "done", "percent": 100, "data": result.model_dump(), "groq_limits": groq_limits})
         except Exception as exc:
-            event_queue.put({"type": "error", "detail": str(exc)})
+            msg = str(exc).lower()
+            if "unavailable" in msg or "private" in msg or "not available" in msg or "incomplete" in msg:
+                friendly = "This YouTube video is unavailable, private, or the link is broken."
+            elif "401" in msg or "unauthorized" in msg:
+                friendly = "Your Groq API key looks invalid. Check it in Groq settings."
+            elif "429" in msg or "rate" in msg:
+                friendly = "Daily Groq limit reached. Switch Groq off to use Local Whisper."
+            else:
+                friendly = f"Something went wrong: {str(exc)}"
+            event_queue.put({"type": "error", "detail": friendly})
         finally:
             shutil.rmtree(temp_dir, ignore_errors=True)
             event_queue.put(None)
@@ -658,6 +667,39 @@ async def check_update():
             "notes": "",
             "url": "",
         }
+
+
+@app.get("/api/download-update")
+async def download_update(url: str):
+    import urllib.request
+
+    def stream_download():
+        try:
+            temp_dir = tempfile.mkdtemp(prefix="subline_upd_")
+            dest_path = os.path.join(temp_dir, "Subline-Setup.exe")
+            req = urllib.request.Request(url, headers={"User-Agent": "Subline/1.0"})
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                total = int(resp.headers.get("Content-Length") or 0)
+                downloaded = 0
+                chunk_size = 256 * 1024
+                with open(dest_path, "wb") as f:
+                    while True:
+                        chunk = resp.read(chunk_size)
+                        if not chunk:
+                            break
+                        f.write(chunk)
+                        downloaded += len(chunk)
+                        mb_done = round(downloaded / (1024 * 1024), 1)
+                        mb_total = round(total / (1024 * 1024), 1) if total > 0 else 0
+                        pct = min(99, int((downloaded / total) * 100)) if total > 0 else 50
+                        yield f"data: {json.dumps({'type': 'progress', 'percent': pct, 'mb_done': mb_done, 'mb_total': mb_total})}\n\n"
+
+            yield f"data: {json.dumps({'type': 'done', 'percent': 100, 'path': dest_path})}\n\n"
+            os.startfile(dest_path)
+        except Exception as exc:
+            yield f"data: {json.dumps({'type': 'error', 'detail': str(exc)})}\n\n"
+
+    return StreamingResponse(stream_download(), media_type="text/event-stream")
 
 
 @app.get("/api/health")
