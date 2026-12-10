@@ -695,7 +695,11 @@ async def download_update(url: str):
                         yield f"data: {json.dumps({'type': 'progress', 'percent': pct, 'mb_done': mb_done, 'mb_total': mb_total})}\n\n"
 
             yield f"data: {json.dumps({'type': 'done', 'percent': 100, 'path': dest_path})}\n\n"
-            os.startfile(dest_path)
+            import subprocess
+            import time
+            subprocess.Popen([dest_path], close_fds=True)
+            time.sleep(0.5)
+            os._exit(0)
         except Exception as exc:
             yield f"data: {json.dumps({'type': 'error', 'detail': str(exc)})}\n\n"
 
