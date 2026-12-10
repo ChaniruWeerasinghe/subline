@@ -261,60 +261,65 @@
 
     .faq-item p { font-size: 13.5px; color: var(--text-secondary); }
 
-    .showcase-wrap {
-      display: grid;
-      grid-template-columns: 320px 1fr;
-      gap: 28px;
-      align-items: center;
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 28px;
+    .marquee-section {
       overflow: hidden;
+      width: 100%;
+      padding: 12px 0;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
     }
 
-    .showcase-card {
+    .marquee-track {
+      display: flex;
+      gap: 16px;
+      width: max-content;
+      animation: marqueeScroll 38s linear infinite;
+    }
+
+    .marquee-section:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .poster-card {
       position: relative;
+      width: 190px;
+      height: 280px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid var(--border-subtle);
-      aspect-ratio: 9 / 14;
-      animation: floatCard 5s ease-in-out infinite;
-      transition: transform 0.25s ease;
+      flex-shrink: 0;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
 
-    .showcase-card:hover {
-      transform: scale(1.02) translateY(-4px);
+    .poster-card:hover {
+      transform: translateY(-6px) scale(1.03);
+      border-color: var(--accent);
     }
 
-    .showcase-card img {
+    .poster-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .showcase-sub-overlay {
+    .poster-sub {
       position: absolute;
-      left: 14px;
-      right: 14px;
-      bottom: 16px;
-      padding: 8px 12px;
-      border-radius: 10px;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 6px 10px;
+      border-radius: 8px;
       background-color: rgba(13, 17, 23, 0.85);
       color: #FFFFFF;
-      font-size: 12.5px;
+      font-size: 11.5px;
       font-weight: 500;
       text-align: center;
     }
 
-    @keyframes floatCard {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @media (max-width: 760px) {
-      .showcase-wrap { grid-template-columns: 1fr; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     .site-footer {
@@ -490,15 +495,34 @@
     </section>
 
     <section id="showcase" class="section">
-      <div class="showcase-wrap">
-        <div class="showcase-card">
-          <img src="assets/showcase-1.jpg" alt="Donghua subtitle preview" />
-          <div class="showcase-sub-overlay">"You will forget everything that happened today."</div>
-        </div>
-        <div>
-          <h2 class="section-title">Made for Donghua, Anime &amp; More</h2>
-          <p class="section-sub">Whether it's a brand-new donghua trailer with no English subs or a foreign YouTube series, Subline overlays clean, readable English subtitles right on the video.</p>
-          <a class="download-btn" href="#quickstart">See How It Works</a>
+      <h2 class="section-title">Watch Anything With Clear English Subtitles</h2>
+      <p class="section-sub">Hover over any poster to pause — built for donghua, anime, dramas, and more.</p>
+      <div class="marquee-section">
+        <div class="marquee-track">
+          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="Showcase 1" /><div class="poster-sub">"You will forget today."</div></div>
+          <div class="poster-card"><img src="assets/showcase-2.jpg" alt="Showcase 2" /><div class="poster-sub">"I will protect this realm."</div></div>
+          <div class="poster-card"><img src="assets/showcase-3.jpg" alt="Showcase 3" /><div class="poster-sub">"The Azure Dragon awakens."</div></div>
+          <div class="poster-card"><img src="assets/showcase-4.jpg" alt="Showcase 4" /><div class="poster-sub">"No one stands in my way."</div></div>
+          <div class="poster-card"><img src="assets/showcase-5.jpg" alt="Showcase 5" /><div class="poster-sub">"Breakthrough to the next rank!"</div></div>
+          <div class="poster-card"><img src="assets/showcase-6.jpg" alt="Showcase 6" /><div class="poster-sub">"We meet again, Brother."</div></div>
+          <div class="poster-card"><img src="assets/showcase-7.jpg" alt="Showcase 7" /><div class="poster-sub">"This flame is unstoppable."</div></div>
+          <div class="poster-card"><img src="assets/showcase-8.jpg" alt="Showcase 8" /><div class="poster-sub">"Show me your true power."</div></div>
+          <div class="poster-card"><img src="assets/showcase-9.jpg" alt="Showcase 9" /><div class="poster-sub">"The sect awaits your return."</div></div>
+          <div class="poster-card"><img src="assets/showcase-10.jpg" alt="Showcase 10" /><div class="poster-sub">"I won't break my promise."</div></div>
+          <div class="poster-card"><img src="assets/showcase-11.jpg" alt="Showcase 11" /><div class="poster-sub">"Only the strong survive."</div></div>
+          <div class="poster-card"><img src="assets/showcase-12.jpg" alt="Showcase 12" /><div class="poster-sub">"The tournament begins now."</div></div>
+          <div class="poster-card"><img src="assets/showcase-13.jpg" alt="Showcase 13" /><div class="poster-sub">"Let's end this battle."</div></div>
+          <div class="poster-card"><img src="assets/showcase-14.jpg" alt="Showcase 14" /><div class="poster-sub">"Remember this moment."</div></div>
+          <div class="poster-card"><img src="assets/showcase-15.jpg" alt="Showcase 15" /><div class="poster-sub">"A new legend rises."</div></div>
+          <!-- Duplicate set for seamless infinite loop -->
+          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="Showcase 1" /><div class="poster-sub">"You will forget today."</div></div>
+          <div class="poster-card"><img src="assets/showcase-2.jpg" alt="Showcase 2" /><div class="poster-sub">"I will protect this realm."</div></div>
+          <div class="poster-card"><img src="assets/showcase-3.jpg" alt="Showcase 3" /><div class="poster-sub">"The Azure Dragon awakens."</div></div>
+          <div class="poster-card"><img src="assets/showcase-4.jpg" alt="Showcase 4" /><div class="poster-sub">"No one stands in my way."</div></div>
+          <div class="poster-card"><img src="assets/showcase-5.jpg" alt="Showcase 5" /><div class="poster-sub">"Breakthrough to the next rank!"</div></div>
+          <div class="poster-card"><img src="assets/showcase-6.jpg" alt="Showcase 6" /><div class="poster-sub">"We meet again, Brother."</div></div>
+          <div class="poster-card"><img src="assets/showcase-7.jpg" alt="Showcase 7" /><div class="poster-sub">"This flame is unstoppable."</div></div>
+          <div class="poster-card"><img src="assets/showcase-8.jpg" alt="Showcase 8" /><div class="poster-sub">"Show me your true power."</div></div>
         </div>
       </div>
     </section>
