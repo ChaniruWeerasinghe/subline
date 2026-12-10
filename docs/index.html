@@ -298,13 +298,17 @@
     }
 
     .steps-card {
+      position: relative;
       background-color: var(--bg-panel);
       border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 28px;
+      padding: 32px 28px;
+      overflow: hidden;
     }
 
     .steps-card ol {
+      position: relative;
+      z-index: 2;
       padding-left: 20px;
       display: flex;
       flex-direction: column;
