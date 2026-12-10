@@ -504,25 +504,32 @@
     }
 
     .footer-gallery {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 12px;
+      overflow: hidden;
+      width: 100%;
+      mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+    }
+
+    .footer-track {
+      display: flex;
       align-items: center;
+      gap: 14px;
+      width: max-content;
+      animation: marqueeScroll 50s linear infinite;
     }
 
     .footer-tile {
+      height: 92px;
+      flex-shrink: 0;
       border-radius: 10px;
       overflow: hidden;
-      border: none;
-      background-color: transparent;
     }
 
     .footer-tile img {
-      width: 100%;
-      height: auto;
+      height: 100%;
+      width: auto;
       display: block;
       border-radius: 10px;
-      transition: opacity 0.45s ease;
     }
 
     .footer-bottom {
@@ -856,13 +863,25 @@
           </div>
         </div>
       </div>
-      <div class="footer-gallery" id="footerGallery" aria-hidden="true">
-        <div class="footer-tile"><img src="assets/showcase-1.jpg" alt="" /></div>
-        <div class="footer-tile"><img src="assets/showcase-5.jpg" alt="" /></div>
-        <div class="footer-tile"><img src="assets/showcase-9.jpg" alt="" /></div>
-        <div class="footer-tile"><img src="assets/showcase-14.jpg" alt="" /></div>
-        <div class="footer-tile"><img src="assets/showcase-18.jpg" alt="" /></div>
-        <div class="footer-tile"><img src="assets/showcase-22.jpg" alt="" /></div>
+      <div class="footer-gallery" aria-hidden="true">
+        <div class="footer-track">
+          <div class="footer-tile"><img src="assets/showcase-1.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-5.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-9.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-14.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-18.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-22.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-3.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-12.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-1.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-5.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-9.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-14.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-18.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-22.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-3.jpg" alt="" /></div>
+          <div class="footer-tile"><img src="assets/showcase-12.jpg" alt="" /></div>
+        </div>
       </div>
       <div class="footer-bottom">
         <span>Developed by Chaniru Weerasinghe</span>
@@ -894,18 +913,6 @@
         }
       } catch {
         releaseMeta.textContent = "Windows 10/11 (64-bit) • Standalone .exe";
-      }
-      const tiles = document.querySelectorAll("#footerGallery .footer-tile img");
-      if (tiles.length) {
-        setInterval(() => {
-          const tile = tiles[Math.floor(Math.random() * tiles.length)];
-          const nextNum = Math.floor(Math.random() * 24) + 1;
-          tile.style.opacity = "0";
-          setTimeout(() => {
-            tile.src = `assets/showcase-${nextNum}.jpg`;
-            tile.style.opacity = "1";
-          }, 450);
-        }, 2200);
       }
     })();
   </script>
