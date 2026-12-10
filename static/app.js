@@ -1101,6 +1101,8 @@
       state.srt = data.srt || "";
       state.vtt = data.vtt || "";
       state.title = data.title || file.name;
+      data.modelSize = modelSize;
+      addRecentItem(data);
 
       localVideoPlayer?.pause();
     localVideoPlayer?.classList.add("hidden");
