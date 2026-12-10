@@ -102,9 +102,51 @@
     }
 
     .hero {
+      position: relative;
       text-align: center;
+      max-width: 100%;
+      margin: 0 auto 64px;
+      padding: 64px 24px;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background-color: var(--bg-panel);
+    }
+
+    .hero-bg-marquee {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      opacity: 0.22;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(19, 23, 27, 0.72) 0%, rgba(19, 23, 27, 0.94) 80%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
       max-width: 700px;
-      margin: 0 auto 72px;
+      margin: 0 auto;
+    }
+
+    .marquee-track.reverse {
+      animation: marqueeScrollReverse 48s linear infinite;
+    }
+
+    @keyframes marqueeScrollReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
     }
 
     .hero h1 {
@@ -459,21 +501,7 @@
     </header>
 
     <section class="hero">
-      <h1>Watch Any Foreign YouTube Video with English Subtitles</h1>
-      <p>Paste any Chinese, Japanese, Korean, Spanish, or other YouTube link, generate synced English subtitles in seconds, and watch right inside a clean Windows player.</p>
-      <a id="downloadBtn" class="download-btn" href="https://github.com/ChaniruWeerasinghe/Subline-PC-Releases/releases/latest" target="_blank" rel="noopener">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-          <polyline points="7 10 12 15 17 10" />
-          <line x1="12" y1="15" x2="12" y2="3" />
-        </svg>
-        <span id="downloadLabel">Download for Windows (.exe)</span>
-      </a>
-      <p id="releaseMeta" class="release-meta">Checking latest release...</p>
-    </section>
-
-    <section id="showcase" class="section" aria-hidden="true">
-      <div class="marquee-section">
+      <div class="hero-bg-marquee" aria-hidden="true">
         <div class="marquee-track">
           <div class="poster-card"><img src="assets/showcase-1.jpg" alt="" /></div>
           <div class="poster-card"><img src="assets/showcase-2.jpg" alt="" /></div>
@@ -483,6 +511,12 @@
           <div class="poster-card"><img src="assets/showcase-6.jpg" alt="" /></div>
           <div class="poster-card"><img src="assets/showcase-7.jpg" alt="" /></div>
           <div class="poster-card"><img src="assets/showcase-8.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-2.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-3.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-4.jpg" alt="" /></div>
+        </div>
+        <div class="marquee-track reverse">
           <div class="poster-card"><img src="assets/showcase-9.jpg" alt="" /></div>
           <div class="poster-card"><img src="assets/showcase-10.jpg" alt="" /></div>
           <div class="poster-card"><img src="assets/showcase-11.jpg" alt="" /></div>
@@ -490,15 +524,25 @@
           <div class="poster-card"><img src="assets/showcase-13.jpg" alt="" /></div>
           <div class="poster-card"><img src="assets/showcase-14.jpg" alt="" /></div>
           <div class="poster-card"><img src="assets/showcase-15.jpg" alt="" /></div>
-          <div class="poster-card"><img src="assets/showcase-1.jpg" alt="" /></div>
-          <div class="poster-card"><img src="assets/showcase-2.jpg" alt="" /></div>
-          <div class="poster-card"><img src="assets/showcase-3.jpg" alt="" /></div>
-          <div class="poster-card"><img src="assets/showcase-4.jpg" alt="" /></div>
-          <div class="poster-card"><img src="assets/showcase-5.jpg" alt="" /></div>
-          <div class="poster-card"><img src="assets/showcase-6.jpg" alt="" /></div>
-          <div class="poster-card"><img src="assets/showcase-7.jpg" alt="" /></div>
-          <div class="poster-card"><img src="assets/showcase-8.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-9.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-10.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-11.jpg" alt="" /></div>
+          <div class="poster-card"><img src="assets/showcase-12.jpg" alt="" /></div>
         </div>
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <h1>Watch Any Foreign YouTube Video with English Subtitles</h1>
+        <p>Paste any Chinese, Japanese, Korean, Spanish, or other YouTube link, generate synced English subtitles in seconds, and watch right inside a clean Windows player.</p>
+        <a id="downloadBtn" class="download-btn" href="https://github.com/ChaniruWeerasinghe/Subline-PC-Releases/releases/latest" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span id="downloadLabel">Download for Windows (.exe)</span>
+        </a>
+        <p id="releaseMeta" class="release-meta">Checking latest release...</p>
       </div>
     </section>
 
