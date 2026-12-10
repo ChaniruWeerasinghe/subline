@@ -30,7 +30,7 @@ from faster_whisper import WhisperModel
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
-APP_VERSION = "1.0.2"
+APP_VERSION = "1.0.3"
 
 app = FastAPI(title="Subline", description="Chinese-to-English YouTube Subtitle Generator")
 

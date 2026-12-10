@@ -477,6 +477,7 @@ body {
 .settings-status {
   font-size: 12px;
   color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
 }
 
 .options-strip {

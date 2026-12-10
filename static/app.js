@@ -1161,60 +1161,91 @@
     welcomeOverlay.classList.remove("hidden");
   });
 
-  // In-app Software Updater (with real MB progress bar)
+  // In-app Software Updater (with startup check, consent prompt, & tabular-nums MB progress)
   const checkUpdateBtn = document.getElementById("checkUpdateBtn");
   const updateProgressWrap = document.getElementById("updateProgressWrap");
   const updateProgressFill = document.getElementById("updateProgressFill");
   const updateProgressText = document.getElementById("updateProgressText");
+  const updateModal = document.getElementById("updateModal");
+  const updateModalTitle = document.getElementById("updateModalTitle");
+  const updateModalNotes = document.getElementById("updateModalNotes");
+  const updateLaterBtn = document.getElementById("updateLaterBtn");
+  const updateNowBtn = document.getElementById("updateNowBtn");
+  let pendingUpdateUrl = "";
 
-  checkUpdateBtn?.addEventListener("click", async () => {
-    updateStatusText.textContent = "Checking for updates...";
+  async function startUpdateDownload(url) {
+    if (!url) return;
+    settingsDropdown?.classList.remove("hidden");
+    updateStatusText.textContent = "Downloading update...";
+    updateProgressWrap.classList.remove("hidden");
+    if (checkUpdateBtn) checkUpdateBtn.disabled = true;
+
+    try {
+      const dlRes = await fetch(`/api/download-update?url=${encodeURIComponent(url)}`);
+      const reader = dlRes.body.getReader();
+      const decoder = new TextDecoder("utf-8");
+      let buf = "";
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        const parts = buf.split("\n\n");
+        buf = parts.pop() || "";
+        for (const part of parts) {
+          const line = part.trim();
+          if (!line.startsWith("data: ")) continue;
+          const evt = JSON.parse(line.slice(6));
+          if (evt.type === "progress") {
+            updateProgressFill.style.width = `${evt.percent}%`;
+            updateProgressText.textContent = `${evt.mb_done} MB / ${evt.mb_total} MB (${evt.percent}%)`;
+          } else if (evt.type === "done") {
+            updateProgressFill.style.width = "100%";
+            updateStatusText.textContent = "Installer launched!";
+            showToast("Update downloaded — launching installer!");
+          } else if (evt.type === "error") {
+            throw new Error(evt.detail);
+          }
+        }
+      }
+    } catch {
+      updateStatusText.textContent = "Update download failed.";
+      showToast("Update download failed.", true);
+    } finally {
+      if (checkUpdateBtn) checkUpdateBtn.disabled = false;
+    }
+  }
+
+  async function checkForUpdates(silent = false) {
+    if (!silent) updateStatusText.textContent = "Checking for updates...";
     try {
       const res = await fetch("/api/check-update");
       if (!res.ok) throw new Error("Update check failed.");
       const data = await res.json();
       if (data.has_update && data.url) {
-        updateStatusText.textContent = `Downloading v${data.latest_version}...`;
-        updateProgressWrap.classList.remove("hidden");
-        checkUpdateBtn.disabled = true;
-
-        const dlRes = await fetch(`/api/download-update?url=${encodeURIComponent(data.url)}`);
-        const reader = dlRes.body.getReader();
-        const decoder = new TextDecoder("utf-8");
-        let buf = "";
-        while (true) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          buf += decoder.decode(value, { stream: true });
-          const parts = buf.split("\n\n");
-          buf = parts.pop() || "";
-          for (const part of parts) {
-            const line = part.trim();
-            if (!line.startsWith("data: ")) continue;
-            const evt = JSON.parse(line.slice(6));
-            if (evt.type === "progress") {
-              updateProgressFill.style.width = `${evt.percent}%`;
-              updateProgressText.textContent = `${evt.mb_done} MB / ${evt.mb_total} MB (${evt.percent}%)`;
-            } else if (evt.type === "done") {
-              updateProgressFill.style.width = "100%";
-              updateStatusText.textContent = "Installer launched!";
-              showToast("Update downloaded — launching installer!");
-            } else if (evt.type === "error") {
-              throw new Error(evt.detail);
-            }
-          }
-        }
-      } else {
+        pendingUpdateUrl = data.url;
+        updateStatusText.textContent = `Update v${data.latest_version} available!`;
+        updateModalTitle.textContent = `Subline v${data.latest_version} Available`;
+        updateModalNotes.textContent = data.notes || "A new version of Subline is ready to download and install.";
+        updateModal.classList.remove("hidden");
+      } else if (!silent) {
         updateStatusText.textContent = `You're on the latest version (v${data.current_version}).`;
         showToast(`You're on the latest version (v${data.current_version}).`);
       }
     } catch {
-      updateStatusText.textContent = "Could not check for updates.";
-      showToast("Could not check for updates.", true);
-    } finally {
-      checkUpdateBtn.disabled = false;
+      if (!silent) {
+        updateStatusText.textContent = "Could not check for updates.";
+        showToast("Could not check for updates.", true);
+      }
     }
+  }
+
+  updateLaterBtn?.addEventListener("click", () => updateModal.classList.add("hidden"));
+  updateNowBtn?.addEventListener("click", () => {
+    updateModal.classList.add("hidden");
+    startUpdateDownload(pendingUpdateUrl);
   });
+  checkUpdateBtn?.addEventListener("click", () => checkForUpdates(false));
+  setTimeout(() => checkForUpdates(true), 2500);
 
   // Sync hero overlay text with 28s background video loop
   const heroBgVideo = document.getElementById("heroBgVideo");
