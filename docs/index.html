@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subline — Chinese to English YouTube Subtitles</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-page: #13171B;
+      --bg-panel: #181D23;
+      --bg-surface: #222831;
+      --text-primary: #F3F5F7;
+      --text-secondary: #9AA3AE;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --accent: #F5B82E;
+      --accent-hover: #F7C752;
+      --accent-text: #14181D;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 56px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      color: var(--accent);
+    }
+
+    .version-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 64px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      font-size: 16.5px;
+      color: var(--text-secondary);
+      margin-bottom: 32px;
+    }
+
+    .cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 48px;
+      padding: 0 28px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: var(--accent-text);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .download-btn:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .release-meta {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 14px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+
+    .feature-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 24px;
+    }
+
+    .feature-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--accent);
+    }
+
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .steps-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .steps-card h2 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .steps-card ol {
+      padding-left: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+    }
+
+    .steps-card strong {
+      color: var(--text-primary);
+    }
+
+    footer {
+      margin-top: 64px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="3" y="4" width="18" height="16" rx="4" />
+          <path d="M7 13h5M7 16h8" stroke="#14181D" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span>subline</span>
+      </div>
+      <span id="versionBadge" class="version-pill">Windows x64</span>
+    </header>
+
+    <section class="hero">
+      <h1>Watch Chinese YouTube &amp; Donghua with English Subtitles</h1>
+      <p>Paste any Chinese YouTube link, generate synced English subtitles in seconds, and watch right inside a clean, distraction-free Windows player.</p>
+      <div class="cta-group">
+        <a id="downloadBtn" class="download-btn" href="https://github.com/ChaniruWeerasinghe/Subline-PC-Releases/releases/latest" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span id="downloadLabel">Download for Windows (.exe)</span>
+        </a>
+      </div>
+      <p id="releaseMeta" class="release-meta">Checking latest release...</p>
+    </section>
+
+    <section class="features">
+      <div class="feature-card">
+        <h3>3–5 Second Cloud Mode</h3>
+        <p>Connect your own free Groq API key for near-instant Whisper Large-v3 translations, or run 100% offline on your PC.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Fullscreen + Dual Subtitles</h3>
+        <p>Watch in true fullscreen with English (or Chinese + English) subtitles overlaid cleanly on top of the video.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Donghua Glossary &amp; Export</h3>
+        <p>Save custom character name replacements and export standard .SRT or .VTT subtitle files in one click.</p>
+      </div>
+    </section>
+
+    <section class="steps-card">
+      <h2>Quick Start</h2>
+      <ol>
+        <li>Download <strong>Subline.exe</strong> above and double-click to open (no Python or setup needed).</li>
+        <li>Paste any Chinese YouTube or donghua URL and click <strong>Translate</strong>.</li>
+        <li>Watch with live-synced English subtitles, or click <strong>Fullscreen</strong> for cinema mode.</li>
+      </ol>
+    </section>
+
+    <footer>
+      Subline for Windows &bull; Built for clean, accurate Chinese-to-English subtitles
+    </footer>
+  </div>
+
+  <script>
+    (async () => {
+      const versionBadge = document.getElementById("versionBadge");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const downloadLabel = document.getElementById("downloadLabel");
+      const releaseMeta = document.getElementById("releaseMeta");
+
+      try {
+        const res = await fetch("https://api.github.com/repos/ChaniruWeerasinghe/Subline-PC-Releases/releases/latest");
+        if (!res.ok) throw new Error("No release yet");
+        const data = await res.json();
+        const exeAsset = (data.assets || []).find((a) => a.name.toLowerCase().endsWith(".exe"));
+        if (exeAsset) {
+          downloadBtn.href = exeAsset.browser_download_url;
+          const sizeMb = (exeAsset.size / (1024 * 1024)).toFixed(1);
+          downloadLabel.textContent = `Download ${data.tag_name} (.exe)`;
+          versionBadge.textContent = data.tag_name;
+          releaseMeta.textContent = `Windows 10/11 (64-bit) • ${sizeMb} MB`;
+        } else {
+          releaseMeta.textContent = `Latest: ${data.tag_name}`;
+        }
+      } catch {
+        releaseMeta.textContent = "Windows 10/11 (64-bit) • Standalone .exe";
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -918,6 +918,25 @@
     });
   }
 
+  // In-app Software Updater
+  const checkUpdateBtn = document.getElementById("checkUpdateBtn");
+  checkUpdateBtn?.addEventListener("click", async () => {
+    showToast("Checking for updates...");
+    try {
+      const res = await fetch("/api/check-update");
+      if (!res.ok) throw new Error("Update check failed.");
+      const data = await res.json();
+      if (data.has_update && data.url) {
+        showToast(`Update v${data.latest_version} available! Opening download...`);
+        window.open(data.url, "_blank");
+      } else {
+        showToast(`You're on the latest version (v${data.current_version}).`);
+      }
+    } catch {
+      showToast("Could not check for updates.", true);
+    }
+  });
+
   // Initialize
   initTheme();
   initCustomSelects();

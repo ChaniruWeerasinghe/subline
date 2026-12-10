@@ -30,6 +30,7 @@ from faster_whisper import WhisperModel
 
 BASE_DIR = Path(__file__).resolve().parent
 STATIC_DIR = BASE_DIR / "static"
+APP_VERSION = "1.0.0"
 
 app = FastAPI(title="Subline", description="Chinese-to-English YouTube Subtitle Generator")
 
@@ -554,6 +555,33 @@ async def save_config(cfg: dict):
     existing.update(cfg)
     cfg_file.write_text(json.dumps(existing, ensure_ascii=False), encoding="utf-8")
     return {"status": "ok"}
+
+
+@app.get("/api/check-update")
+async def check_update():
+    import urllib.request
+    manifest_url = "https://github.com/ChaniruWeerasinghe/Subline-PC-Releases/releases/latest/download/latest.json"
+    try:
+        req = urllib.request.Request(manifest_url, headers={"User-Agent": "Subline/1.0"})
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+        latest = str(data.get("version", APP_VERSION)).lstrip("v")
+        has_update = tuple(int(x) for x in latest.split(".")) > tuple(int(x) for x in APP_VERSION.split("."))
+        return {
+            "current_version": APP_VERSION,
+            "latest_version": latest,
+            "has_update": has_update,
+            "notes": data.get("notes", ""),
+            "url": data.get("url", ""),
+        }
+    except Exception:
+        return {
+            "current_version": APP_VERSION,
+            "latest_version": APP_VERSION,
+            "has_update": False,
+            "notes": "",
+            "url": "",
+        }
 
 
 @app.get("/api/health")
